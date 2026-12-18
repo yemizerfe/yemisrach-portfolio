@@ -1,46 +1,91 @@
-# Yemisrach Zerfe — Portfolio Website
+# Yemisrach Zerfe - Portfolio
 
-Personal portfolio website showcasing my software engineering background, professional experience, technical skills, and selected projects.
+Personal portfolio that presents my backend engineering work, selected case studies and a working contact form.
 
-## 🌐 Live Website
+**Live site:** https://yemisrach-portfolio.vercel.app
 
-**[Visit the Live Portfolio](https://yemisrach-portfolio.vercel.app/)**
+## What is in the repository
 
-## 📌 About
+```text
+client/   Next.js 16 application (App Router, React 19, TypeScript, Tailwind CSS 4)
+server/   Standalone contact API (Node.js, Express 5) - the fallback sender for the contact form
+```
 
-This portfolio was created to provide a professional overview of my work as a Software Engineer and to showcase selected projects and practical experience in software development.
+The site has two independent parts:
 
-The website includes information about my background, skills, experience, projects, and ways to connect with me.
+- **client/**: static-first pages for home, case studies (`/projects/[slug]`, including CEOOO, EstatePlus, NexusGuard and weTalk), resume, sitemap and robots. Contact validation and a rate limit also run in the browser.
+- **server/**: `POST /api/contact` and `GET /healthz`. It repeats the same validation on the server, applies a per-client rate limit and delivers the message through EmailJS. It answers `503` when delivery credentials are missing instead of claiming success.
 
-## 🛠️ Built With
+## Tech stack
 
-- React
-- TypeScript
-- Tailwind CSS
-- Vite
-- Framer Motion
+| Area | Tools |
+|---|---|
+| Web app | Next.js 16, React 19, TypeScript, Tailwind CSS 4, Framer Motion, GSAP, Three.js |
+| Contact API | Node.js 20+, Express 5, cors |
+| Delivery | EmailJS (browser SDK and server REST endpoint), Vercel |
 
-## ✨ Features
+## Run locally
 
-- Responsive portfolio design
-- Professional profile and experience sections
-- Project showcase
-- Technical skills presentation
-- Smooth animations and interactive UI
-- Responsive layout across desktop and mobile devices
-- Direct links to projects and professional profiles
+Requirements: Node.js 20+.
 
-## 🚀 Deployment
+```bash
+# Web app
+cd client
+npm ci
+cp .env.example .env.local     # optional for a basic local run
+npm run dev                    # http://localhost:3000
+```
 
-The portfolio is deployed and publicly available at:
+```bash
+# Contact API
+cd server
+cp .env.example .env           # set EMAILJS_PRIVATE_KEY to enable delivery
+npm ci
+npm start                      # http://localhost:4000
+```
 
-**[https://yemisrach-portfolio.vercel.app/](https://yemisrach-portfolio.vercel.app/)**
+Point the form at the API with `NEXT_PUBLIC_CONTACT_API_URL` (see `client/.env.example`).
 
-## 👤 Author
+## Environment variables
 
-**Yemisrach Zerfe**
+Server (`server/.env`):
 
-Software Engineer
+| Variable | Purpose |
+|---|---|
+| `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, `EMAILJS_PUBLIC_KEY` | EmailJS account identifiers (public values the browser already ships) |
+| `EMAILJS_PRIVATE_KEY` | Secret key that allows server-side sending; without it `POST /api/contact` answers `503` |
+| `CONTACT_TO_EMAIL` | Inbox that receives the message |
+| `ALLOWED_ORIGINS` | Comma-separated browser origins allowed to call the API |
+| `PORT` / `API_PORT` | Optional port override (default `4000`) |
 
-- **GitHub:** [github.com/yemizerfe](https://github.com/yemizerfe)
-- **Portfolio:** [yemisrach-portfolio.vercel.app](https://yemisrach-portfolio.vercel.app/)
+Client (`client/.env.local`): `NEXT_PUBLIC_SITE_URL` (canonical origin used by metadata, sitemap and robots), `NEXT_PUBLIC_CONTACT_API_URL`, and the EmailJS public identifiers used by the browser form.
+
+## How the contact request is handled
+
+`server/server.js` runs checks in a fixed order and each refusal carries a sentence a visitor can read:
+
+1. Reject a declared `Content-Length` above the payload ceiling, then cap the parsed JSON body again.
+2. Drop bot submissions with the honeypot field, answering normally so a script gets no signal.
+3. Apply the in-memory rate limit (5 messages per 10 minutes per client address hash).
+4. Validate with `contact.js` - the same rules as the browser form.
+5. Answer `503` if EmailJS credentials are not configured.
+6. Send through EmailJS with a 10-second timeout and report the real result.
+
+## Tests and checks
+
+```bash
+cd server && npm test               # node:test: contact validation and rate limiter
+cd client && npm run typecheck      # tsc --noEmit
+cd client && npm run build          # production build
+```
+
+CI (`.github/workflows/ci.yml`) runs the API tests, syntax checks, the client typecheck and the production build on each push and pull request.
+
+## Deploy
+
+- **Web app:** Vercel, with the repository root set to `client/`. Set `NEXT_PUBLIC_SITE_URL` to the final domain so sitemap, robots and canonical URLs use it.
+- **Contact API:** any Node host or Docker (`server/Dockerfile`). Set the environment variables above and `NEXT_PUBLIC_CONTACT_API_URL` on the web app.
+
+## License
+
+Private portfolio - content and images belong to Yemisrach Zerfe.
