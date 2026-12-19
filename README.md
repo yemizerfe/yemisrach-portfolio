@@ -1,6 +1,6 @@
 # Yemisrach Zerfe - Portfolio
 
-![Portfolio home page](docs/screenshot.jpg)
+<p align="center"><img src="docs/screenshot.jpg" alt="Portfolio home page" /></p>
 
 Personal portfolio that presents my backend engineering work, selected case studies and a working contact form.
 
