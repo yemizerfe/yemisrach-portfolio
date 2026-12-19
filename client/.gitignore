@@ -12,10 +12,9 @@ build/
 next-env.d.ts
 *.tsbuildinfo
 
-# Environment — only the template is committed
+# Environment
 .env
 .env.*
-!.env.example
 
 # Logs
 *.log
