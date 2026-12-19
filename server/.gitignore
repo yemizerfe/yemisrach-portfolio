@@ -3,10 +3,9 @@
 # Dependencies. package-lock.json IS committed: Docker's `npm ci` needs it.
 node_modules/
 
-# Environment — secrets stay out; the template is committed
+# Environment — secrets stay out
 .env
 .env.*
-!.env.example
 
 # Logs
 *.log
