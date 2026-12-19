@@ -32,19 +32,19 @@ Requirements: Node.js 20+.
 # Web app
 cd client
 npm ci
-cp .env.example .env.local     # optional for a basic local run
+# optional: create .env.local for local overrides
 npm run dev                    # http://localhost:3000
 ```
 
 ```bash
 # Contact API
 cd server
-cp .env.example .env           # set EMAILJS_PRIVATE_KEY to enable delivery
+# create .env and set EMAILJS_PRIVATE_KEY to enable delivery
 npm ci
 npm start                      # http://localhost:4000
 ```
 
-Point the form at the API with `NEXT_PUBLIC_CONTACT_API_URL` (see `client/.env.example`).
+Point the form at the API with `NEXT_PUBLIC_CONTACT_API_URL` (see Environment variables below).
 
 ## Environment variables
 
