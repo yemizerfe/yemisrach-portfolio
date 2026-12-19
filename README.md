@@ -1,5 +1,7 @@
 # Yemisrach Zerfe - Portfolio
 
+![Portfolio home page](docs/screenshot.jpg)
+
 Personal portfolio that presents my backend engineering work, selected case studies and a working contact form.
 
 **Live site:** https://yemisrach-portfolio.vercel.app
