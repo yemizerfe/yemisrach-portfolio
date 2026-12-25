@@ -8,6 +8,8 @@ import { Atmosphere } from "@/components/shared/atmosphere";
 import { BackendGraphBackdrop } from "@/components/shared/backend-graph-backdrop";
 import { CanvasBackdrop } from "@/components/shared/canvas-backdrop";
 import { ButterflyScene } from "@/components/cinematic/butterfly-scene";
+import { GoldenButterfly } from "@/components/cinematic/golden-butterfly";
+import { MagicWand } from "@/components/cinematic/magic-wand";
 import { EngravingBackdrop } from "@/components/shared/engraving-backdrop";
 import { MeshBackdrop } from "@/components/shared/mesh-backdrop";
 import { defaultMetadata, siteUrl } from "@/lib/seo";
@@ -67,6 +69,8 @@ export default function RootLayout({
         {/* The cinematic 3D room: a golden butterfly flying over a golden
             city, fixed behind everything. */}
         <ButterflyScene />
+        <GoldenButterfly />
+        <MagicWand />
         {/* Atmosphere: the vignette and grain that give the navy its depth. */}
         <Atmosphere />
 
