@@ -3,6 +3,7 @@ import { Contact } from "@/components/sections/contact";
 import { Engineering } from "@/components/sections/engineering";
 import { ButterflyCity } from "@/components/sections/butterfly-city";
 import "./butterfly.css";
+import { WritingJourney } from "@/components/sections/writing-journey";
 import { SelectedProjects } from "@/components/sections/selected-projects";
 
 /**
@@ -20,9 +21,9 @@ export default function HomePage() {
     <>
       <ButterflyCity />
       <SelectedProjects />
-      <Engineering />
-      <About />
-      <Contact />
+      <WritingJourney><Engineering /></WritingJourney>
+      <WritingJourney><About /></WritingJourney>
+      <WritingJourney><Contact /></WritingJourney>
     </>
   );
 }
