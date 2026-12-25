@@ -16,18 +16,40 @@ const chapters=[
 ];
 
 export function City({district}:{district:number}){
- const scenes=[
- "photo-1519501025264-65ba15a82390",
- "photo-1519608487953-e999c86e7455",
- "photo-1486406146926-c627a92ad1ab",
- "photo-1519501025264-65ba15a82390",
- "photo-1486406146926-c627a92ad1ab"
- ];
- const photo=scenes[district%scenes.length];
- return <div className="cinema-environment" aria-hidden="true">
- <div key={district} className="cinema-plate" style={{backgroundImage:"url(https://images.unsplash.com/"+photo+"?auto=format&fit=crop&w=2400&q=85)"}}/>
- <div className="cinema-atmosphere"/>
- <div className="cinema-vignette"/>
+ const hues=["#f5b657","#8edcfa","#c5a0ff","#f5b657","#8be5ce","#d5a5ff","#f5b657"];
+ const glow=hues[district%hues.length];
+ return <div className="fantasy-realm" aria-hidden="true" key={district} style={{"--realm-glow":glow} as React.CSSProperties}>
+ <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" className="realm-art">
+ <defs>
+ <linearGradient id="realm-sky" x2=".25" y2="1"><stop stopColor="#080b24"/><stop offset=".5" stopColor="#272044"/><stop offset="1" stopColor="#d18b62"/></linearGradient>
+ <linearGradient id="realm-stone" x2=".8" y2="1"><stop stopColor="#514263"/><stop offset=".5" stopColor="#201d38"/><stop offset="1" stopColor="#090f24"/></linearGradient>
+ <linearGradient id="realm-roof" x2="1" y2="1"><stop stopColor="#a4788b"/><stop offset=".45" stopColor="#4b365c"/><stop offset="1" stopColor="#15152d"/></linearGradient>
+ <radialGradient id="realm-halo"><stop stopColor={glow} stopOpacity=".7"/><stop offset=".4" stopColor={glow} stopOpacity=".18"/><stop offset="1" stopColor={glow} stopOpacity="0"/></radialGradient>
+ <linearGradient id="realm-water" x2="0" y2="1"><stop stopColor="#ab756b"/><stop offset="1" stopColor="#090e25"/></linearGradient>
+ </defs>
+ <rect width="1600" height="900" fill="url(#realm-sky)"/>
+ <circle cx="1110" cy="260" r="320" fill="url(#realm-halo)"/>
+ <circle cx="1110" cy="260" r="91" fill={glow} opacity=".82"/>
+ <circle cx="1110" cy="260" r="106" fill="none" stroke={glow} opacity=".4"/>
+ {Array.from({length:130},(_,i)=><circle key={i} cx={(i*137+37)%1600} cy={(i*79+17)%470} r={i%5===0?2:1} fill="#fff0c7" opacity={.25+(i%7)*.09}/>)}
+ <path d="M0 475 L120 330 215 405 340 290 450 420 590 320 730 455 850 340 980 450 1100 345 1220 430 1390 300 1600 430 V700 H0Z" fill="#35304f" opacity=".8"/>
+ <path d="M0 560 Q170 420 330 510 T650 480 T970 500 T1300 470 T1600 500 V740 H0Z" fill="#24233e"/>
+ <rect y="665" width="1600" height="235" fill="url(#realm-water)"/>
+ {Array.from({length:26},(_,i)=><path key={i} d={`M${650+(i*73)%600} ${690+i*8} h${30+(i*29)%140}`} stroke={glow} opacity={.12+(i%4)*.06} strokeWidth="2"/>)}
+ <g transform="translate(830 0)">
+ {[[0,420,105,240],[105,350,120,310],[220,265,130,395],[350,365,110,295],[455,410,115,250]].map(([x,y,w,h],i)=><g key={i}>
+ <path d={`M${x} ${y} h${w} v${h} h-${w}Z`} fill="url(#realm-stone)" stroke="#8d6d80" strokeWidth="2"/>
+ <path d={`M${x-15} ${y} Q${x+w*.25} ${y-22} ${x+w/2} ${y-110} Q${x+w*.75} ${y-22} ${x+w+15} ${y}Z`} fill="url(#realm-roof)" stroke={glow} strokeOpacity=".55" strokeWidth="2"/>
+ <path d={`M${x+w/2} ${y-110} v-24`} stroke={glow} strokeWidth="3"/>
+ {Array.from({length:3},(_,j)=><path key={j} d={`M${x+20+j*(w-35)/3} ${y+42} q8 -18 16 0 v29 h-16Z`} fill={glow} opacity=".8"/>)}
+ </g>)}
+ <path d="M-45 660 Q250 615 610 660 L590 700 Q250 735 -25 700Z" fill="#14152c" stroke="#6b5366" strokeWidth="3"/>
+ </g>
+ <path d="M0 720 Q160 610 340 715 T690 735 Q850 710 960 760 L0 900Z" fill="#11162b"/>
+ <path d="M1600 690 Q1490 650 1410 745 L1330 900 H1600Z" fill="#11162b"/>
+ <path d="M0 0 H1600 V65 Q1420 5 1310 60 T1020 40 Q850 0 690 70 T340 40 Q160 10 0 110Z" fill="#090d21" opacity=".8"/>
+ </svg>
+ <div className="realm-mist"/><div className="realm-vignette"/>
  </div>;
 }
 
@@ -98,6 +120,11 @@ export function GoldenJourney(){
  .cinema-atmosphere{position:absolute;inset:0;background:radial-gradient(ellipse at 75% 55%,#ffae3020,transparent 55%),linear-gradient(180deg,#03051055,transparent 50%,#100a0bcc);mix-blend-mode:screen}
  .cinema-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 65% 45%,transparent 35%,#03040bb0 100%)}
  @keyframes film-reveal{from{opacity:0;transform:scale(1.13)}to{opacity:1;transform:scale(1)}}
+ .fantasy-realm{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#101329;animation:city-in 1.5s ease both}
+ .realm-art{width:100%;height:100%;display:block}
+ .realm-mist{position:absolute;inset:-10%;background:radial-gradient(ellipse at 70% 72%,color-mix(in srgb,var(--realm-glow) 20%,transparent),transparent 40%);animation:mist-drift 12s ease-in-out infinite alternate;mix-blend-mode:screen}
+ .realm-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 68% 42%,transparent 25%,#050718a0 100%)}
+ @keyframes mist-drift{to{transform:translateX(5%) scale(1.05)}}
  .cinema-track{position:relative}
  .cinema-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#020308;isolation:isolate}
  .virtual-city{position:absolute;inset:0;width:100%;height:100%;z-index:-2;animation:city-in 1.2s ease both}
