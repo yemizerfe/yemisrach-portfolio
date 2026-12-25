@@ -106,6 +106,8 @@ export function GoldenJourney(){
  .cinema-copy{position:absolute;left:7%;top:48%;transform:translateY(-50%);width:min(550px,48%);z-index:3}
  .cinema-copy h1,.cinema-copy h2{font:normal clamp(2.8rem,6vw,6rem)/1.05 Georgia,serif;color:#ffda8a;text-shadow:0 0 25px #e9933a77;margin:16px 0}
  .cinema-copy p{font-size:clamp(1rem,1.5vw,1.25rem);line-height:1.6;max-height:35vh;overflow:auto}
+ .cinema-ink p{color:#f5e4ca;text-shadow:0 2px 12px #000}
+ .cinema-copy{transition:opacity .5s;filter:drop-shadow(0 3px 18px #0009)}
  .cinema-ink{mask-image:linear-gradient(90deg,#000 0%,#000 calc(var(--ink,1)*100%),transparent calc(var(--ink,1)*100% + 2%));
  .cinema-kicker{font:12px monospace;letter-spacing:.25em;text-transform:uppercase;color:#e7b968}
  .cinema-actions{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px}
@@ -115,8 +117,9 @@ export function GoldenJourney(){
  .wing-pair{transform-origin:120px 116px;animation:flutter .22s ease-in-out infinite alternate}
  @keyframes flutter{from{transform:scaleY(1) rotate(-3deg)}to{transform:scaleY(.84) rotate(3deg)}}
  .cinema-dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+ .cinema-stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.13;background:repeating-linear-gradient(0deg,transparent 0px,transparent 3px,#000 4px)}
  .cinema-light{position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:#ffe6a0;opacity:calc(1 - var(--assembly,0));box-shadow:0 0 15px 5px #ffb52a,0 0 45px 12px #e99b2c77;transform:translate(-50%,-50%)}
- .cinema-hint{position:absolute;bottom:24px;left:7%;font:11px monospace;letter-spacing:.2em;color:#e8bb78;text-transform:uppercase}
+ .cinema-hint{position:absolute;z-index:5;bottom:24px;left:7%;font:11px monospace;letter-spacing:.2em;color:#e8bb78;text-transform:uppercase}
  @media(max-width:700px){.cinema-copy{width:86%;top:60%}.cinema-copy h1,.cinema-copy h2{font-size:2.7rem}.cinema-shade{background:#03040b99}}
  @media(prefers-reduced-motion:reduce){.gold-wing,.virtual-city{animation:none}.cinema-ink{clip-path:none}}
  `}</style>
