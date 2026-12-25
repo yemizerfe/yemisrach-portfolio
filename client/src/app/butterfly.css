@@ -50,3 +50,23 @@
 .writing-journey h2,.writing-journey h3,.writing-journey p{transition:clip-path .1s linear}
 @media(max-width:650px){.gold-project-stage{padding-top:5rem}.gold-project-detail{padding:.8rem}.gold-project-heading p{font-size:12px}.gold-cityfly{width:45px}.gold-tower{width:19%}.gold-tower-name{font-size:10px}.writing-fly{width:28px}}
 @media(prefers-reduced-motion:reduce){.gold-projects{height:auto}.gold-project-stage{position:relative;height:auto}.writing-fly{display:none!important}}
+
+/* Guided flight and immersive project interiors */
+.gold-hero-flight{position:absolute;width:clamp(65px,9vw,125px);z-index:3;pointer-events:none;filter:drop-shadow(0 0 12px #ffcc45);transition:left .18s linear,top .18s linear}
+.gold-hero-flight svg,.gold-room-butterfly svg{width:100%;height:auto;animation:gold-hover 1.2s ease-in-out infinite}
+.gold-cityfly{transition:left .35s ease,top .35s ease}
+.gold-door{position:absolute;bottom:0;left:38%;width:24%;height:17%;background:linear-gradient(90deg,#40250a,#ffd67b,#40250a);border:1px solid #f6c75b;box-shadow:0 0 18px #ffbc43}
+.gold-links button,.gold-next,.gold-room-close{color:#f4ce70;background:#17130b;border:1px solid #8b682c;border-radius:24px;padding:10px 18px;cursor:pointer}
+.gold-room{position:fixed;inset:0;z-index:1000;background:#050403;color:#fff5db;overflow:auto;animation:room-enter .7s ease both}
+.gold-room-inner{min-height:100%;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3vw;padding:7vw}
+.gold-room-close{position:absolute;top:24px;left:24px;z-index:3}
+.gold-room-art{height:65vh;min-height:280px;position:relative;overflow:hidden;perspective:700px;background:radial-gradient(ellipse at center,#b77b24,#34220e 40%,#080603 75%);border:1px solid #8c642c}
+.gold-room-hall{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 14%,#d49a3d55 14.5% 15%,transparent 15.5% 29%),repeating-linear-gradient(0deg,transparent 0 18%,#e4ae4d55 19% 20%);transform:rotateX(12deg) scale(1.1);box-shadow:inset 0 0 80px #000}
+.gold-room-butterfly{position:absolute;width:85px;top:35%;left:45%;filter:drop-shadow(0 0 15px #ffce55);animation:gold-hover 2s infinite}
+.gold-room-copy h2{font-size:clamp(2.5rem,6vw,5rem);line-height:1.1;color:#ffe6a2}
+.gold-room-copy p{line-height:1.65;color:#d9cbb1}.gold-next{margin-top:24px}
+.gold-portal{position:fixed;inset:0;z-index:1100;pointer-events:none;display:grid;place-items:center;background:#080500;animation:portal-out .7s forwards}
+.gold-portal span{width:35vmin;aspect-ratio:1;border:3px solid #ffd77a;border-radius:50%;box-shadow:0 0 35px #ffc13e,inset 0 0 35px #ffc13e;animation:portal-grow .7s ease-in forwards}
+@keyframes portal-grow{to{transform:scale(6);opacity:0}}@keyframes portal-out{70%{opacity:1}100%{opacity:0}}@keyframes room-enter{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:scale(1)}}
+@media(max-width:760px){.gold-room-inner{grid-template-columns:1fr;padding:80px 20px 30px}.gold-room-art{height:32vh;min-height:160px}.gold-project-stage{overflow:auto}}
+@media(prefers-reduced-motion:reduce){.gold-room,.gold-portal,.gold-hero-flight,.gold-room-butterfly{animation:none!important;transition:none!important}.gold-portal{display:none}}
