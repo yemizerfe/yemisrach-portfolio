@@ -48,7 +48,7 @@ export function GoldenJourney(){
    const pos=Math.max(0,Math.min(scenes.length-1,el.getBoundingClientRect().top*-1/h));
    const i=Math.min(scenes.length-1,Math.floor(pos+.45));
    if(i!==active){active=i;setIndex(i);}
-   const phase=pos-Math.floor(pos), intro=Math.min(1,pos*2.5);
+   const intro=Math.min(1,pos*2.5);
    const tx=w*(pos<.4?.5+.2*intro:.7+.17*Math.sin(pos*2.1));
    const ty=h*(pos<.4?.5-.18*intro:.35+.16*Math.cos(pos*1.7));
    if(!initialized){x=tx;y=ty;initialized=true;}
@@ -56,7 +56,7 @@ export function GoldenJourney(){
    x+=(tx-x)*k;y+=(ty-y)*k;
    b.style.transform="translate3d("+x+"px,"+y+"px,0) translate(-50%,-50%) scale("+(.15+.85*intro)+")";
    b.style.opacity=String(1);
-   if(txt)txt.style.setProperty("--reveal",String(i===0?Math.min(1,Math.max(0,(pos-.12)*5)):Math.min(1,phase*4+.2)));
+   if(txt)txt.style.setProperty("--reveal",String(i===0?Math.min(1,Math.max(0,(pos-.12)*5)):Math.min(1,(pos-i+.45)*2.5)));
    if(!reduced.matches&&intro>.2&&dt>0){for(let j=0;j<3;j++)dust.push({x:x+(Math.random()-.5)*30,y:y+(Math.random()-.5)*20,life:1,vx:(Math.random()-.5)*.06,vy:(Math.random()-.5)*.06});}
    ctx.clearRect(0,0,w,h);
    for(let j=dust.length-1;j>=0;j--){const p=dust[j];p.life-=dt/1000;if(p.life<=0){dust.splice(j,1);continue;}p.x+=p.vx*dt;p.y+=p.vy*dt;ctx.fillStyle="rgba(255,193,53,"+p.life*.85+")";ctx.beginPath();ctx.arc(p.x,p.y,1+p.life*2,0,Math.PI*2);ctx.fill();}
