@@ -17,18 +17,7 @@ const scenes = [
 ];
 
 function ButterflyArt(){
- return <svg viewBox="0 0 200 150" aria-hidden="true" className="bf-art">
- <defs><linearGradient id="wing" x1="0" y1="1" x2="1" y2="0"><stop stopColor="#a94d08"/><stop offset=".45" stopColor="#ffb923"/><stop offset=".8" stopColor="#fff2a0"/><stop offset="1" stopColor="#e98b0c"/></linearGradient></defs>
- <g className="bf-left" fill="url(#wing)" stroke="#ffdc69" strokeWidth="1.6">
- <path d="M99 82 Q75 14 20 8 Q7 10 18 39 Q27 67 76 91 Q31 72 23 91 Q22 119 58 133 Q84 134 99 92Z"/>
- <g fill="none" stroke="#8b480c" strokeWidth="1.5"><path d="M97 85 Q54 40 20 12 M96 87 Q49 60 17 37 M96 89 Q55 78 31 62 M95 91 Q50 98 26 93 M96 92 Q63 112 39 120 M96 93 Q77 121 59 132"/></g>
- </g>
- <g className="bf-right" fill="url(#wing)" stroke="#ffdc69" strokeWidth="1.6">
- <path d="M101 82 Q125 14 180 8 Q193 10 182 39 Q173 67 124 91 Q169 72 177 91 Q178 119 142 133 Q116 134 101 92Z"/>
- <g fill="none" stroke="#8b480c" strokeWidth="1.5"><path d="M103 85 Q146 40 180 12 M104 87 Q151 60 183 37 M104 89 Q145 78 169 62 M105 91 Q150 98 174 93 M104 92 Q137 112 161 120 M104 93 Q123 121 141 132"/></g>
- </g>
- <path d="M100 76 Q90 56 82 52 M100 76 Q110 56 118 52" stroke="#ffe79a" fill="none" strokeWidth="2"/><ellipse cx="100" cy="90" rx="5" ry="19" fill="#fff0a0"/>
- </svg>;
+ return <img className="bf-photo" src="/golden-butterfly.webp" alt="" draggable={false}/>;
 }
 export function GoldenJourney(){
  const root=useRef<HTMLDivElement>(null), canvas=useRef<HTMLCanvasElement>(null), butterfly=useRef<HTMLDivElement>(null), copy=useRef<HTMLDivElement>(null);
@@ -49,17 +38,17 @@ export function GoldenJourney(){
    const i=Math.min(scenes.length-1,Math.floor(pos+.45));
    if(i!==active){active=i;setIndex(i);}
    const intro=Math.min(1,pos*2.5);
-   const tx=w*(pos<.4?.5+.2*intro:.7+.17*Math.sin(pos*2.1));
-   const ty=h*(pos<.4?.5-.18*intro:.35+.16*Math.cos(pos*1.7));
+   const tx=w*(pos<.4?.5+.22*intro:.62+.27*Math.sin(pos*1.7));
+   const ty=h*(pos<.4?.5-.22*intro:.38+.19*Math.cos(pos*1.7));
    if(!initialized){x=tx;y=ty;initialized=true;}
    const k=reduced.matches?1:1-Math.exp(-dt/125);
    x+=(tx-x)*k;y+=(ty-y)*k;
    b.style.transform="translate3d("+x+"px,"+y+"px,0) translate(-50%,-50%) scale("+(.15+.85*intro)+")";
-   b.style.opacity=String(1);
+   b.style.opacity=String(intro);
    if(txt)txt.style.setProperty("--reveal",String(i===0?Math.min(1,Math.max(0,(pos-.12)*5)):Math.min(1,(pos-i+.45)*2.5)));
-   if(!reduced.matches&&intro>.2&&dt>0){for(let j=0;j<3;j++)dust.push({x:x+(Math.random()-.5)*30,y:y+(Math.random()-.5)*20,life:1,vx:(Math.random()-.5)*.06,vy:(Math.random()-.5)*.06});}
+   if(!reduced.matches&&intro>.2&&dt>0){for(let j=0;j<7;j++)dust.push({x:x+(Math.random()-.5)*30,y:y+(Math.random()-.5)*20,life:1,vx:(Math.random()-.5)*.13,vy:(Math.random()-.5)*.13});}
    ctx.clearRect(0,0,w,h);
-   for(let j=dust.length-1;j>=0;j--){const p=dust[j];p.life-=dt/1000;if(p.life<=0){dust.splice(j,1);continue;}p.x+=p.vx*dt;p.y+=p.vy*dt;ctx.fillStyle="rgba(255,193,53,"+p.life*.85+")";ctx.beginPath();ctx.arc(p.x,p.y,1+p.life*2,0,Math.PI*2);ctx.fill();}
+   for(let j=dust.length-1;j>=0;j--){const p=dust[j];p.life-=dt/1000;if(p.life<=0){dust.splice(j,1);continue;}p.x+=p.vx*dt;p.y+=p.vy*dt;ctx.shadowBlur=12;ctx.shadowColor="#ffad16";ctx.fillStyle="rgba(255,193,53,"+p.life*.85+")";ctx.beginPath();ctx.arc(p.x,p.y,1+p.life*2,0,Math.PI*2);ctx.fill();}
    frame=requestAnimationFrame(draw);
   };
   frame=requestAnimationFrame(draw);return()=>{cancelAnimationFrame(frame);window.removeEventListener("resize",resize);};
@@ -86,6 +75,8 @@ export function GoldenJourney(){
  .film-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px}
  .film-links a{border-bottom:1px solid #ad7839;text-decoration:none;padding:6px 0}
  .film-butterfly{position:absolute;top:0;left:0;width:clamp(70px,12vw,170px);z-index:4;pointer-events:none;will-change:transform;filter:drop-shadow(0 0 9px #ffb01b) drop-shadow(0 0 22px #e78a0b)}
+ .bf-photo{width:100%;height:auto;display:block;mix-blend-mode:screen;filter:drop-shadow(0 0 8px #ffae17) drop-shadow(0 0 20px #ff9d00);animation:photo-wing .48s ease-in-out infinite alternate;transform-origin:65% 50%}
+ @keyframes photo-wing{from{transform:scaleY(1) rotate(-2deg)}to{transform:scaleY(.88) rotate(2deg)}}
  .bf-art{width:100%;overflow:visible}
  .bf-left,.bf-right{transform-box:fill-box;animation:wingbeat .48s ease-in-out infinite alternate}
  .bf-left{transform-origin:right center}.bf-right{transform-origin:left center}
@@ -95,7 +86,7 @@ export function GoldenJourney(){
  .film-hint{position:absolute;bottom:25px;left:7vw;color:#e7bd77;font:11px monospace;letter-spacing:.2em;text-transform:uppercase}
  .film-marker{position:absolute;width:1px;pointer-events:none}
  @media(max-width:700px){.film-copy{width:85vw;left:7vw;top:58%}.film-nav{gap:8px}.film-copy h1,.film-copy h2{font-size:2.8rem}.film-bg:after{background:linear-gradient(90deg,#030407dc,#03040755)}}
- @media(prefers-reduced-motion:reduce){.bf-left,.bf-right,.film-bg{animation:none}.film-ink{clip-path:none}}
+ @media(prefers-reduced-motion:reduce){.bf-left,.bf-right,.bf-photo,.film-bg{animation:none}.film-ink{clip-path:none}}
  `}</style>
  <div className="film-track">
  {scenes.map((s,i)=><div key={s.id} id={"scene-"+s.id} className="film-marker" style={{top:i*100+"vh"}}/>)}
