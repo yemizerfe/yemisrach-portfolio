@@ -98,12 +98,12 @@ export function GoldenJourney(){
  let tx=w*(.5+assemble*(.22*Math.sin(progress*1.9)+.08))+assemble*8*Math.sin(t*.0021);
  const writing=ink.current;
  if(writing && assemble>.8 && written>0 && written<1){const r=writing.getBoundingClientRect();tx=r.left+r.width*written;}
- let ty=h*(.5+assemble*(-.14+.12*Math.cos(progress*1.4)))+assemble*12*Math.sin(t*.003);
- if(writing && assemble>.8 && written>0 && written<1){const r=writing.getBoundingClientRect();ty=r.top+r.height*.55;}
+ let ty=h*(.5+assemble*(-.14+.12*Math.cos(progress*1.4)))+assemble*(18*Math.sin(t*.0024)+5*Math.sin(t*.006));
+ if(writing && assemble>.8 && written>0 && written<1){const r=writing.getBoundingClientRect();ty=r.top+r.height*.55+7*Math.sin(t*.004);}
  if(!x){x=tx;y=ty}
  const ox=x,oy=y;x+=(tx-x)*(1-Math.exp(-dt/110));y+=(ty-y)*(1-Math.exp(-dt/110));
  b.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%) scale(${.04+.96*assemble})`;
- el.style.setProperty("--assembly",String(assemble)); b.style.opacity=String(assemble); el.style.setProperty("--seed",String(Math.max(0,1-assemble))); b.style.rotate=`${Math.sin(t*.002)*5+Math.cos(t*.0011)*3}deg`;
+ el.style.setProperty("--assembly",String(assemble)); b.style.opacity=String(assemble); el.style.setProperty("--seed",String(Math.max(0,1-assemble))); b.style.rotate=`${Math.sin(t*.0024)*9+Math.cos(t*.0011)*5}deg`;
  if(assemble>.15)for(let n=0;n<5;n++)particles.push({x:x+(Math.random()-.5)*35,y:y+(Math.random()-.5)*24,vx:(ox-x)*.08+(Math.random()-.5)*.08,vy:(oy-y)*.08+(Math.random()-.5)*.08,life:1});
  ctx.clearRect(0,0,w,h);ctx.shadowColor="#ffad22";ctx.shadowBlur=10;
  for(let n=particles.length-1;n>=0;n--){const p=particles[n];p.life-=dt/900;if(p.life<=0){particles.splice(n,1);continue}p.x+=p.vx*dt;p.y+=p.vy*dt;ctx.fillStyle="rgba(255,196,67,"+p.life+")";ctx.beginPath();ctx.arc(p.x,p.y,1+p.life*1.5,0,Math.PI*2);ctx.fill()}
@@ -139,13 +139,13 @@ export function GoldenJourney(){
  .cinema-kicker{font:12px monospace;letter-spacing:.25em;text-transform:uppercase;color:#e7b968}
  .cinema-actions{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px}
  .cinema-actions button,.cinema-actions a{background:none;border:0;border-bottom:1px solid #b98643;color:#ffdc98;padding:8px 0;cursor:pointer;text-decoration:none;font:inherit}
- .cinema-fly{position:absolute;left:0;top:0;width:clamp(110px,17vw,245px);z-index:4;pointer-events:none;will-change:transform;filter:drop-shadow(0 0 8px #ffb328) drop-shadow(0 0 20px #e98b0b)}
+ .cinema-fly{transform-origin:center;position:absolute;left:0;top:0;width:clamp(110px,17vw,245px);z-index:4;pointer-events:none;will-change:transform;filter:drop-shadow(0 0 8px #ffb328) drop-shadow(0 0 20px #e98b0b)}
  .gold-wing{width:100%;overflow:visible;filter:drop-shadow(0 0 5px #ffcf69)}
- .wing-pair{transform-origin:120px 116px;animation:flutter .22s ease-in-out infinite alternate}
- @keyframes flutter{from{transform:scaleY(1) rotate(-3deg)}to{transform:scaleY(.84) rotate(3deg)}}
+ .wing-pair{transform-origin:120px 116px;animation:flutter .19s cubic-bezier(.45,0,.55,1) infinite alternate}
+ @keyframes flutter{from{transform:scale(1,1) rotate(-2deg)}to{transform:scale(.46,.96) rotate(2deg)}}
  .cinema-dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
  .cinema-stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.13;background:repeating-linear-gradient(0deg,transparent 0px,transparent 3px,#000 4px)}
- .cinema-light{position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:#ffe6a0;opacity:calc(1 - var(--assembly,0));box-shadow:0 0 15px 5px #ffb52a,0 0 45px 12px #e99b2c77;transform:translate(-50%,-50%)}
+ .cinema-light{position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:#ffe6a0;opacity:var(--seed,1);box-shadow:0 0 15px 5px #ffb52a,0 0 45px 12px #e99b2c77;transform:translate(-50%,-50%)}
  .cinema-hint{position:absolute;z-index:5;bottom:24px;left:7%;font:11px monospace;letter-spacing:.2em;color:#e8bb78;text-transform:uppercase}
  @media(max-width:700px){.cinema-copy{width:86%;top:60%}.cinema-copy h1,.cinema-copy h2{font-size:2.7rem}.cinema-shade{background:#03040b99}}
  @media(prefers-reduced-motion:reduce){.gold-wing,.virtual-city{animation:none}.cinema-ink{clip-path:none}}
