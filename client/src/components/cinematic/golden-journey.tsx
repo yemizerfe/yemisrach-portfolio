@@ -5,32 +5,11 @@ import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 
 const gold = "#ffc65c";
-const rand = (n:number) => { const v=Math.sin(n*127.1+311.7)*43758.5453; return v-Math.floor(v); };
 
-// Layered architectural illustration; deterministic so server and client agree.
+
+// Photographic city backdrop; decorative layers never intercept navigation.
 function Skyline({ district = false }: {district?:boolean}) {
-  return <svg aria-hidden="true" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
-    <defs>
-      <linearGradient id={district?"ds":"hs"} x2="0" y2="1"><stop stopColor="#050913"/><stop offset=".65" stopColor="#182030"/><stop offset="1" stopColor="#694324"/></linearGradient>
-      <linearGradient id={district?"db":"hb"} x2="1" y2="1"><stop stopColor="#28303b"/><stop offset=".45" stopColor="#101622"/><stop offset="1" stopColor="#05070d"/></linearGradient>
-      <radialGradient id={district?"dg":"hg"}><stop stopColor="#ffb943" stopOpacity=".36"/><stop offset="1" stopColor="#ffb943" stopOpacity="0"/></radialGradient>
-    </defs>
-    <rect width="1600" height="900" fill={`url(#${district?"ds":"hs"})`}/>
-    <ellipse cx="1060" cy="590" rx="620" ry="260" fill={`url(#${district?"dg":"hg"})`}/>
-    {Array.from({length:95},(_,i)=><circle key={i} cx={rand(i+1)*1600} cy={rand(i+200)*390} r={rand(i+400)*1.5+.3} fill="#ffdd9a" opacity={rand(i+500)*.5}/>)}
-    {[0,1,2].map(layer=><g key={layer}>{Array.from({length:layer===2?23:42},(_,i)=>{
-      const seed=i+layer*100, w=layer===2?65+rand(seed+8)*65:30+rand(seed+8)*45;
-      const x=i*(layer===2?76:42)-20, base=layer===0?620:layer===1?740:890;
-      const h=80+rand(seed+11)*(layer===2?300:230), y=base-h;
-      return <g key={i}>
-        <rect x={x} y={y} width={w} height={h} fill={layer===0?"#222936":`url(#${district?"db":"hb"})`} stroke="#8b6136" strokeOpacity=".35"/>
-        <path d={`M${x} ${y} l${w*.18} -12 h${w*.82} v12 M${x+w*.18} ${y-12} v${h+12}`} stroke="#e9a74e" strokeOpacity=".48" fill="none"/>
-        {Array.from({length:Math.floor(h/13)},(_,row)=>Array.from({length:Math.floor(w/10)},(_,col)=>rand(seed*1000+row*31+col)>.47?<rect key={row+"-"+col} x={x+5+col*10} y={y+7+row*13} width="3.5" height="5" fill="#ffc36a" opacity={.25+rand(seed+row+col)*.65}/>:null))}
-        {layer===2&&<path d={`M${x} ${y+2} h${w}`} stroke="#ffc66c" strokeWidth="2"/>}
-      </g>
-    })}</g>)}
-    <rect y="800" width="1600" height="100" fill="#080a11" opacity=".6"/>
-  </svg>;
+ return <div aria-hidden="true" style={{position:"absolute",inset:0,backgroundImage: "linear-gradient(0deg,rgba(13,8,4,.30),rgba(5,7,14,.08)),url('https://images.unsplash.com/${district ? "photo-1486406146926-c627a92ad1ab" : "photo-1519501025264-65ba15a82390"}?auto=format&fit=crop&w=2200&q=85')",backgroundSize:"cover",backgroundPosition:"center",filter:"sepia(.32) saturate(1.25)"}}/>;
 }
 
 function Butterfly() {
