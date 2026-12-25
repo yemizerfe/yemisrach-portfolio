@@ -9,29 +9,44 @@ const gold = "#ffc65c";
 
 // Photographic city backdrop; decorative layers never intercept navigation.
 function Skyline({ district = false }: {district?:boolean}) {
- return <div aria-hidden="true" style={{position:"absolute",inset:0,backgroundImage: `linear-gradient(0deg,rgba(13,8,4,.30),rgba(5,7,14,.08)),url("https://images.unsplash.com/${district ? "photo-1486406146926-c627a92ad1ab" : "photo-1519501025264-65ba15a82390"}?auto=format&fit=crop&w=2200&q=85")`,backgroundSize:"cover",backgroundPosition:"center",filter:"sepia(.32) saturate(1.25)"}}/>;
+ return <div aria-hidden="true" style={{position:"absolute",inset:0,backgroundImage: `linear-gradient(0deg,rgba(13,8,4,.30),rgba(5,7,14,.08)),url("https://images.unsplash.com/${district ? "photo-1486406146926-c627a92ad1ab" : "photo-1519501025264-65ba15a82390"}?auto=format&fit=crop&w=2200&q=85")`,backgroundSize:"cover",backgroundPosition:"center",filter:"sepia(.32) saturate(1.25)",animation:"city-drift 32s ease-in-out infinite alternate"}}/>;
 }
 
 function Butterfly() {
  const ref=useRef<HTMLDivElement>(null);
  useEffect(()=>{
-   const el=ref.current; if(!el) return;
-   const mq=window.matchMedia("(prefers-reduced-motion: reduce)");
-   let frame=0, start=performance.now();
-   let writing: {rect: DOMRect; start: number} | null = null;
-   const begin=(e: Event)=>{const target=(e as CustomEvent<HTMLElement>).detail; writing={rect:target.getBoundingClientRect(),start:performance.now()};};
-   window.addEventListener("gold-write",begin);
-   const draw=(now:number)=>{
-     const t=(now-start)/1000, w=window.innerWidth, h=window.innerHeight;
-     const x=w*(.72+.17*Math.sin(t*.38)), y=h*(.32+.15*Math.sin(t*.64));
-     let px=x, py=y;
-     if(writing){const p=Math.min(1,(now-writing.start)/1500); const rect=writing.rect; px=rect.left+rect.width*p-45; py=rect.top+rect.height*.65-35; if(p>=1) writing=null;}
-     el.style.transform=`translate3d(${px}px,${py}px,0) rotate(${Math.sin(t*.6)*13}deg)`;
-     frame=requestAnimationFrame(draw);
-   };
-   const sync=()=>{cancelAnimationFrame(frame); if(!mq.matches&&!document.hidden) frame=requestAnimationFrame(draw);};
-   sync(); mq.addEventListener("change",sync); document.addEventListener("visibilitychange",sync);
-   return()=>{cancelAnimationFrame(frame);window.removeEventListener("gold-write",begin);mq.removeEventListener("change",sync);document.removeEventListener("visibilitychange",sync)};
+  const el=ref.current; if(!el) return;
+  const mq=window.matchMedia("(prefers-reduced-motion: reduce)");
+  let frame=0, last=0, x=0, y=0, angle=0, initialized=false;
+  let writing: {target:HTMLElement; start:number; fromX:number; fromY:number} | null=null;
+  const begin=(e:Event)=>{const target=(e as CustomEvent<HTMLElement>).detail; writing={target,start:performance.now(),fromX:x,fromY:y};};
+  window.addEventListener("gold-write",begin);
+  const draw=(now:number)=>{
+   const dt=Math.min(50,now-(last||now)); last=now;
+   const t=now/1000,w=window.innerWidth,h=window.innerHeight;
+   const size=el.offsetWidth;
+   // A continuous figure-eight over the skyline, with no teleport at the loop boundary.
+   let tx=w*(.64+.27*Math.sin(t*.42)), ty=h*(.35+.16*Math.sin(t*.84+.6));
+   if(writing){
+    const r=writing.target.getBoundingClientRect();
+    const p=Math.min(1,(now-writing.start)/1500);
+    const ease=p*p*(3-2*p);
+    const lineX=r.left+r.width*p-size*.72, lineY=r.top+r.height*.65-size*.48;
+    const enter=Math.min(1,p*5); const blend=enter*enter*(3-2*enter);
+    tx=writing.fromX*(1-blend)+lineX*blend; ty=writing.fromY*(1-blend)+lineY*blend;
+    if(p>=1) writing=null;
+   }
+   if(!initialized){x=tx;y=ty;initialized=true;}
+   const k=1-Math.exp(-dt/115), dx=tx-x, dy=ty-y;
+   x+=dx*k;y+=dy*k;
+   const desired=Math.max(-22,Math.min(22,dx*.45+Math.sin(t*2)*4));
+   angle+=(desired-angle)*(1-Math.exp(-dt/180));
+   el.style.transform=`translate3d(${x}px,${y}px,0) rotate(${angle}deg)`;
+   frame=requestAnimationFrame(draw);
+  };
+  const sync=()=>{cancelAnimationFrame(frame);last=0;if(!mq.matches&&!document.hidden)frame=requestAnimationFrame(draw);};
+  sync();mq.addEventListener("change",sync);document.addEventListener("visibilitychange",sync);
+  return()=>{cancelAnimationFrame(frame);window.removeEventListener("gold-write",begin);mq.removeEventListener("change",sync);document.removeEventListener("visibilitychange",sync);};
  },[]);
  return <div ref={ref} aria-hidden="true" className="gold-butterfly"><img src="/golden-butterfly.webp" alt="" style={{width:"100%",height:"auto",display:"block",filter:"drop-shadow(0 0 8px #ffb52b)"}}/></div>;
 }
@@ -61,6 +76,9 @@ export function GoldenJourney(){
  .gold-actions a:hover,.gold-project:hover{background:#4c3018}
  .gold-butterfly{position:fixed;left:0;top:0;width:clamp(65px,9vw,140px);z-index:45;pointer-events:none;filter:drop-shadow(0 0 12px #ffb52b) drop-shadow(0 0 25px #f49b25);will-change:transform}
  .gold-butterfly:before{content:"";position:absolute;right:80%;top:55%;width:110px;height:3px;background:linear-gradient(90deg,transparent,#ffd16b);box-shadow:0 0 14px #ffb329;transform:rotate(12deg);border-radius:50%}
+ @keyframes city-drift{from{transform:scale(1.02) translateX(-.5%)}to{transform:scale(1.12) translateX(1%)}}
+ .gold-butterfly img{animation:butterfly-breathe 1.1s ease-in-out infinite alternate;transform-origin:65% 48%}
+ @keyframes butterfly-breathe{from{transform:scaleY(1)}to{transform:scaleY(.92)}}
  .gold-wing{transform-origin:80px 63px;animation:gold-flap .35s ease-in-out infinite alternate}
  @keyframes gold-flap{to{transform:scaleX(.65)}}
  .gold-writing.write-on{animation:gold-write 1.6s ease-out both}
@@ -72,7 +90,7 @@ export function GoldenJourney(){
  .gold-project strong{position:relative;font-family:Georgia,serif;font-size:1.6rem;color:#ffd17a}
  .gold-project small{color:#e7d3b3;line-height:1.5;margin-top:8px}
  @media(max-width:700px){.gold-buildings{grid-template-columns:repeat(2,minmax(0,1fr))}.gold-copy{padding:100px 6vw 50px}.gold-scene:after{background:linear-gradient(90deg,#03060de8,#03060d70)}.gold-butterfly{width:65px}}
- @media(prefers-reduced-motion:reduce){.gold-wing,.gold-writing.write-on{animation:none}.gold-butterfly{display:none}}
+ @media(prefers-reduced-motion:reduce){.gold-wing,.gold-writing.write-on,.gold-butterfly img{animation:none}.gold-butterfly{display:none}}
  `}</style>
  <Butterfly/>
  <section id="top" className="gold-scene"><div className="absolute inset-0 -z-10"><Skyline/></div>
