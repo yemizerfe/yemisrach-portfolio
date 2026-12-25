@@ -8,7 +8,7 @@ import { siteConfig } from "@/data/site";
 const buildings = [
   { slug: "estateplus", label: "EstatePlus", x: 8, height: 48, color: "#4adbd0", detail: "Real estate intelligence" },
   { slug: "ceooo", label: "CEOOO", x: 30, height: 66, color: "#c6a0ff", detail: "Business integrations" },
-  { slug: "nexusguard", label: "NexusGuard", x: 53, height: 57, color: "#7dafff", detail: "Fraud investigation" },
+  { slug: "nexusguard", label: "NexusGuard", x: 53, height: 57, color: "#7dafff", detail: "Security testing & analysis" },
   { slug: "wetalk", label: "weTalk", x: 76, height: 42, color: "#ffc887", detail: "Real-time communication" },
 ];
 
@@ -47,7 +47,7 @@ export function ButterflyCity() {
         ))}
       </div>
       <div className="bf-reveal" aria-live="polite">
-        {selected && project ? <><div><p className="bf-eyebrow">ARCHITECTURE REVEALED</p><h2>{selected.label}</h2><p>{selected.detail}</p></div><Link className="bf-primary" href={"/projects/" + project.slug}>Explore case study ↗</Link><button type="button" className="bf-motion" onClick={() => setActive(null)}>Close</button></> : <p>✧ Select a building to reveal the software inside.</p>}
+        {selected && project ? <><div><p className="bf-eyebrow">ARCHITECTURE REVEALED</p><h2>{selected.label}</h2><p>{selected.detail}</p><div className="bf-architecture" aria-label="Conceptual architecture"><span>Client</span><b>→</b><span>API</span><b>→</b><span>Data & services</span></div></div><Link className="bf-primary" href={"/projects/" + project.slug}>Explore case study ↗</Link><button type="button" className="bf-motion" onClick={() => setActive(null)}>Close</button></> : <p>✧ Select a building to reveal the software inside.</p>}
       </div>
     </section>
   );
