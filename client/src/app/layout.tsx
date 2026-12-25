@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 
-import { Footer } from "@/components/layout/footer";
-import { Navbar } from "@/components/layout/navbar";
+
+
 import { defaultMetadata, siteUrl } from "@/lib/seo";
 import { siteConfig } from "@/data/site";
 
@@ -50,11 +50,11 @@ export default function RootLayout({
           Skip to content
         </a>
 
-        <Navbar />
+        
 
         <main id="main">{children}</main>
 
-        <Footer />
+        
 
         <script
           type="application/ld+json"
