@@ -18,7 +18,7 @@ export function GoldenButterfly({className=""}:{className?:string}) {
 export function ButterflyWords({text, as="p", className=""}:{text:string;as?:"h1"|"h2"|"p";className?:string}) {
  const ref=useRef<HTMLDivElement>(null);
  const [progress,setProgress]=useState(1);
- const words=text.split(/\\s+/);
+ const words=text.split(/\s+/);
  useEffect(()=>{
   const el=ref.current;if(!el)return;
   const mq=window.matchMedia("(prefers-reduced-motion: reduce)");
