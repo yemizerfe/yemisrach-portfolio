@@ -9,7 +9,7 @@ const gold = "#ffc65c";
 
 // Photographic city backdrop; decorative layers never intercept navigation.
 function Skyline({ district = false }: {district?:boolean}) {
- return <div aria-hidden="true" style={{position:"absolute",inset:0,backgroundImage: "linear-gradient(0deg,rgba(13,8,4,.30),rgba(5,7,14,.08)),url('https://images.unsplash.com/${district ? "photo-1486406146926-c627a92ad1ab" : "photo-1519501025264-65ba15a82390"}?auto=format&fit=crop&w=2200&q=85')",backgroundSize:"cover",backgroundPosition:"center",filter:"sepia(.32) saturate(1.25)"}}/>;
+ return <div aria-hidden="true" style={{position:"absolute",inset:0,backgroundImage: `linear-gradient(0deg,rgba(13,8,4,.30),rgba(5,7,14,.08)),url("https://images.unsplash.com/${district ? "photo-1486406146926-c627a92ad1ab" : "photo-1519501025264-65ba15a82390"}?auto=format&fit=crop&w=2200&q=85")`,backgroundSize:"cover",backgroundPosition:"center",filter:"sepia(.32) saturate(1.25)"}}/>;
 }
 
 function Butterfly() {
