@@ -39,15 +39,20 @@ function Butterfly() {
    const el=ref.current; if(!el) return;
    const mq=window.matchMedia("(prefers-reduced-motion: reduce)");
    let frame=0, start=performance.now();
+   let writing: {rect: DOMRect; start: number} | null = null;
+   const begin=(e: Event)=>{const target=(e as CustomEvent<HTMLElement>).detail; writing={rect:target.getBoundingClientRect(),start:performance.now()};};
+   window.addEventListener("gold-write",begin);
    const draw=(now:number)=>{
      const t=(now-start)/1000, w=window.innerWidth, h=window.innerHeight;
      const x=w*(.72+.17*Math.sin(t*.38)), y=h*(.32+.15*Math.sin(t*.64));
-     el.style.transform=`translate3d(${x}px,${y}px,0) rotate(${Math.sin(t*.6)*13}deg)`;
+     let px=x, py=y;
+     if(writing){const p=Math.min(1,(now-writing.start)/1600); const rect=writing.rect; px=rect.left+rect.width*p-35; py=rect.top+rect.height*.65-35; if(p>=1) writing=null;}
+     el.style.transform=`translate3d(${px}px,${py}px,0) rotate(${Math.sin(t*.6)*13}deg)`;
      frame=requestAnimationFrame(draw);
    };
    const sync=()=>{cancelAnimationFrame(frame); if(!mq.matches&&!document.hidden) frame=requestAnimationFrame(draw);};
    sync(); mq.addEventListener("change",sync); document.addEventListener("visibilitychange",sync);
-   return()=>{cancelAnimationFrame(frame);mq.removeEventListener("change",sync);document.removeEventListener("visibilitychange",sync)};
+   return()=>{cancelAnimationFrame(frame);window.removeEventListener("gold-write",begin);mq.removeEventListener("change",sync);document.removeEventListener("visibilitychange",sync)};
  },[]);
  return <div ref={ref} aria-hidden="true" className="gold-butterfly"><svg viewBox="0 0 160 120">
  <defs><linearGradient id="goldwing" x2=".8" y2="1"><stop stopColor="#fff4ba"/><stop offset=".4" stopColor="#ffcc43"/><stop offset="1" stopColor="#a85b0a"/></linearGradient></defs>
@@ -63,7 +68,7 @@ function WritingTitle({text}:{text:string}) {
  const ref=useRef<HTMLHeadingElement>(null);
  useEffect(()=>{
    const el=ref.current;if(!el||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-   const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){el.classList.add("write-on");observer.disconnect()}},{threshold:.2});
+   const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){window.dispatchEvent(new CustomEvent("gold-write",{detail:el}));el.classList.add("write-on");observer.disconnect()}},{threshold:.2});
    observer.observe(el);return()=>observer.disconnect();
  },[]);
  return <h1 ref={ref} className="gold-writing">{text}</h1>;
@@ -83,13 +88,16 @@ export function GoldenJourney(){
  .gold-actions a,.gold-project{border:1px solid #ae7837;border-radius:8px;padding:12px 20px;color:#ffda91;background:#100e0cbb;text-decoration:none;transition:background .2s}
  .gold-actions a:hover,.gold-project:hover{background:#4c3018}
  .gold-butterfly{position:fixed;left:0;top:0;width:clamp(65px,9vw,140px);z-index:45;pointer-events:none;filter:drop-shadow(0 0 12px #ffb52b) drop-shadow(0 0 25px #f49b25);will-change:transform}
+ .gold-butterfly:before{content:"";position:absolute;right:80%;top:55%;width:110px;height:3px;background:linear-gradient(90deg,transparent,#ffd16b);box-shadow:0 0 14px #ffb329;transform:rotate(12deg);border-radius:50%}
  .gold-wing{transform-origin:80px 63px;animation:gold-flap .35s ease-in-out infinite alternate}
  @keyframes gold-flap{to{transform:scaleX(.65)}}
  .gold-writing.write-on{animation:gold-write 1.6s ease-out both}
  @keyframes gold-write{from{clip-path:inset(0 100% 0 0);filter:brightness(2)}to{clip-path:inset(0 0 0 0);filter:brightness(1)}}
  .gold-buildings{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:40px 6vw 80px;background:#090c14}
  .gold-project{display:flex;flex-direction:column;justify-content:end;min-height:250px;background:linear-gradient(180deg,#151b27,#302115 80%,#100d0a);box-shadow:inset 0 0 24px #b47a2929,0 0 20px #f7b64a15;border-radius:6px 6px 0 0}
- .gold-project strong{font-family:Georgia,serif;font-size:1.6rem;color:#ffd17a}
+ .gold-project{position:relative;overflow:hidden;border-radius:0;min-height:320px;clip-path:polygon(8% 9%,50% 0,92% 9%,100% 100%,0 100%);padding:30px 20px 20px;background:linear-gradient(90deg,#11151e,#4c3520 48%,#15151a 52%,#090b12);border-top:2px solid #ffcc70}
+ .gold-project:before{content:"";position:absolute;inset:25px 12px 100px;background:repeating-linear-gradient(90deg,transparent 0 13px,#ffbe5355 14px 17px,transparent 18px 26px),repeating-linear-gradient(0deg,transparent 0 15px,#ffbe5333 16px 19px,transparent 20px 25px);mask-image:linear-gradient(black,transparent);pointer-events:none}
+ .gold-project strong{position:relative;font-family:Georgia,serif;font-size:1.6rem;color:#ffd17a}
  .gold-project small{color:#e7d3b3;line-height:1.5;margin-top:8px}
  @media(max-width:700px){.gold-buildings{grid-template-columns:repeat(2,minmax(0,1fr))}.gold-copy{padding:100px 6vw 50px}.gold-scene:after{background:linear-gradient(90deg,#03060de8,#03060d70)}.gold-butterfly{width:65px}}
  @media(prefers-reduced-motion:reduce){.gold-wing,.gold-writing.write-on{animation:none}.gold-butterfly{display:none}}
