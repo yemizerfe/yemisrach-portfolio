@@ -53,7 +53,7 @@ export function SceneSkills() {
             >
               <h4 className="text-sm font-medium text-[#f0b429]">{cat.title}</h4>
               <p className="mt-1 text-xs text-[#f5f0e6]/50">
-                {cat.skills.length} skills
+                {cat.items.length} skills
               </p>
             </div>
           ))}
