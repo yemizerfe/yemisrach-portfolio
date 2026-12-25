@@ -80,25 +80,23 @@ export function PalaceHall({district=0}:{district?:number}){
  </div>;
 }
 
-export function Butterfly(){return <svg viewBox="0 0 240 180" className="gold-wing" aria-hidden="true">
+export function Butterfly(){return <svg viewBox="0 0 240 200" className="gold-wing" aria-hidden="true">
  <defs>
- <linearGradient id="wing-gold" x1="0" y1="1" x2="1" y2="0"><stop stopColor="#743000"/><stop offset=".24" stopColor="#c77508"/><stop offset=".55" stopColor="#ffbc27"/><stop offset=".82" stopColor="#ffe586"/><stop offset="1" stopColor="#fff5c4"/></linearGradient>
- <radialGradient id="wing-light"><stop stopColor="#fff4aa"/><stop offset="1" stopColor="#ed9c13" stopOpacity="0"/></radialGradient>
+ <linearGradient id="butter-gold" x1="0" y1="1" x2=".9" y2="0"><stop stopColor="#693200"/><stop offset=".3" stopColor="#b86b12"/><stop offset=".6" stopColor="#f3b52d"/><stop offset=".85" stopColor="#ffe59a"/><stop offset="1" stopColor="#fff2b7"/></linearGradient>
+ <linearGradient id="butter-body"><stop stopColor="#392514"/><stop offset=".45" stopColor="#e3a33c"/><stop offset="1" stopColor="#392514"/></linearGradient>
  </defs>
- <g className="wing-pair" fill="url(#wing-gold)" stroke="#ffd36c" strokeWidth="1.2">
- <path d="M120 100 C103 63 74 20 25 9 Q9 6 15 25 Q9 39 22 50 Q15 65 31 75 Q28 91 48 99 Q71 112 113 115 C87 106 52 111 39 128 Q30 144 50 157 Q69 177 94 163 Q111 151 120 126Z"/>
- <path d="M120 100 C137 63 166 20 215 9 Q231 6 225 25 Q231 39 218 50 Q225 65 209 75 Q212 91 192 99 Q169 112 127 115 C153 106 188 111 201 128 Q210 144 190 157 Q171 177 146 163 Q129 151 120 126Z"/>
- <g fill="none" stroke="#854509" strokeWidth="1.4" opacity=".8">
- {[-1,1].map(d=><g key={d} transform={d===-1?"translate(240 0) scale(-1 1)":""}>
- <path d="M119 110 Q75 42 18 15 M119 112 Q68 60 20 38 M118 115 Q67 80 30 67 M117 117 Q75 99 46 93 M118 122 Q73 124 43 132 M118 125 Q86 145 57 158 M118 128 Q101 150 83 163"/>
- </g>)}
+ {[-1,1].map(side=><g key={side} transform={side===-1?"translate(240 0) scale(-1 1)":undefined}>
+ <g className="butter-half" style={{transformOrigin:"120px 112px"}}>
+ <path d="M119 111 C102 77 72 29 23 12 C9 7 8 21 13 39 C16 58 27 79 43 92 C60 106 87 115 115 124 C88 117 62 119 44 134 C32 145 39 164 53 175 C68 188 91 181 105 167 C116 155 120 140 122 125Z" fill="#241c13" stroke="#d6a24b" strokeWidth="1.3"/>
+ <path d="M115 110 C93 75 65 37 24 20 C20 38 31 68 49 84 C66 98 91 108 115 118Z M115 128 C88 121 62 128 48 142 C45 155 58 170 72 173 C92 172 107 154 115 128Z" fill="url(#butter-gold)"/>
+ <g fill="none" stroke="#6a3b12" strokeWidth="2" opacity=".95">
+ <path d="M116 116 Q72 52 24 20 M116 117 Q67 69 31 46 M115 118 Q72 88 44 77 M115 119 Q82 104 61 94 M116 129 Q76 134 48 143 M116 130 Q81 149 57 163 M117 131 Q98 155 77 173"/>
  </g>
- {[-1,1].map(d=><g key={d} transform={d===-1?"translate(240 0) scale(-1 1)":""}>
- {Array.from({length:9},(_,i)=><ellipse key={i} cx={20+i*5} cy={23+i*8.2} rx="2.2" ry="3.2" fill="#fff0a4" stroke="none"/>)}
- </g>)}
- </g>
- <path d="M119 100 Q112 82 104 74 M121 100 Q128 82 136 74" stroke="#ffe6a0" strokeWidth="1.8" fill="none"/>
- <ellipse cx="120" cy="116" rx="4.5" ry="19" fill="#ffdc70"/>
+ {Array.from({length:13},(_,i)=><ellipse key={i} cx={16+i*3.8} cy={28+i*5.6} rx="2.1" ry="3.3" fill="#ffe8a6" opacity=".9"/>)}
+ {Array.from({length:9},(_,i)=><ellipse key={i} cx={48+i*6.5} cy={153+20*Math.sin(i/8*Math.PI)} rx="2.4" ry="2.8" fill="#ffe4a0"/>)}
+ </g></g>)}
+ <path d="M117 103 Q110 86 100 80 M123 103 Q130 86 140 80" fill="none" stroke="#e5bd72" strokeWidth="1.8"/>
+ <ellipse cx="120" cy="105" rx="5" ry="6" fill="#513617"/><ellipse cx="120" cy="119" rx="5.5" ry="11" fill="url(#butter-body)"/><path d="M116 126 Q120 151 124 126Z" fill="url(#butter-body)"/>
  </svg>}
 
 export function GoldenJourney(){
@@ -169,8 +167,8 @@ export function GoldenJourney(){
  .cinema-actions button,.cinema-actions a{background:none;border:0;border-bottom:1px solid #b98643;color:#ffdc98;padding:8px 0;cursor:pointer;text-decoration:none;font:inherit}
  .cinema-fly{transform-origin:center;position:absolute;left:0;top:0;width:clamp(110px,17vw,245px);z-index:4;pointer-events:none;will-change:transform;filter:drop-shadow(0 0 8px #ffb328) drop-shadow(0 0 20px #e98b0b)}
  .gold-wing{width:100%;overflow:visible;filter:drop-shadow(0 0 5px #ffcf69)}
- .wing-pair{transform-origin:120px 116px;animation:flutter .19s cubic-bezier(.45,0,.55,1) infinite alternate}
- @keyframes flutter{from{transform:scale(1,1) rotate(-2deg)}to{transform:scale(.46,.96) rotate(2deg)}}
+ .butter-half{animation:flutter .18s cubic-bezier(.45,0,.55,1) infinite alternate}
+ @keyframes flutter{from{transform:scale(1,1)}to{transform:scale(.32,.96)}}
  .cinema-dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
  .cinema-stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.13;background:repeating-linear-gradient(0deg,transparent 0px,transparent 3px,#000 4px)}
  .cinema-light{position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:#ffe6a0;opacity:var(--seed,1);box-shadow:0 0 15px 5px #ffb52a,0 0 45px 12px #e99b2c77;transform:translate(-50%,-50%)}
