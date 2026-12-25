@@ -1,54 +1,50 @@
 "use client";
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
+import { GoldenButterfly, ButterflyWords } from "./golden-butterfly";
 
-const buildings = [
-  { slug: "estateplus", label: "EstatePlus", x: 8, height: 48, color: "#4adbd0", detail: "Real estate intelligence" },
-  { slug: "ceooo", label: "CEOOO", x: 30, height: 66, color: "#c6a0ff", detail: "Business integrations" },
-  { slug: "nexusguard", label: "NexusGuard", x: 53, height: 57, color: "#7dafff", detail: "Security testing & analysis" },
-  { slug: "wetalk", label: "weTalk", x: 76, height: 42, color: "#ffc887", detail: "Real-time communication" },
-];
-
-export function ButterflyCity() {
-  const [active, setActive] = useState<string | null>(null);
-  const [motion, setMotion] = useState(true);
-  const selected = buildings.find((b) => b.slug === active);
-  const project = projects.find((p) => p.slug === active);
-
-  return (
-    <section id="top" className="bf-hero" aria-labelledby="bf-title" data-motion={motion ? "on" : "off"}>
-      <div className="bf-intro">
-        <p className="bf-eyebrow">THE INVISIBLE BUTTERFLY · PORTFOLIO</p>
-        <h1 id="bf-title">Software changes<br /><span>the world behind it.</span></h1>
-        <p className="bf-description">I’m {siteConfig.name}, a backend software engineer. Explore the invisible systems behind each project.</p>
-        <div className="bf-controls">
-          <a href="#city" className="bf-primary">Explore the city ↓</a>
-          <a href="#projects" className="bf-secondary">View projects</a>
-          <button type="button" className="bf-motion" onClick={() => setMotion(!motion)} aria-pressed={!motion}>{motion ? "Pause motion" : "Enable motion"}</button>
-        </div>
-      </div>
-      <div id="city" className="bf-city" aria-label="Interactive project city">
-        <div className="bf-stars" aria-hidden="true" />
-        <div className="bf-horizon" aria-hidden="true" />
-        <div className="bf-ground" aria-hidden="true" />
-        <div className="bf-butterfly" aria-hidden="true">
-          <svg viewBox="0 0 100 80" fill="none"><defs><linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#f5d8ff"/><stop offset=".5" stopColor="#a97aff"/><stop offset="1" stopColor="#49e6ff"/></linearGradient></defs><g fill="url(#wing)" stroke="#e6d7ff" strokeWidth="1.3"><path d="M49 39C29 4 4 1 5 18C6 34 20 43 39 45C12 42 13 67 29 68C39 68 46 54 49 43Z"/><path d="M51 39C71 4 96 1 95 18C94 34 80 43 61 45C88 42 87 67 71 68C61 68 54 54 51 43Z"/></g><path d="M50 29L50 56M50 30L43 20M50 30L57 20" stroke="#fff" strokeWidth="2" strokeLinecap="round"/></svg>
-        </div>
-        {buildings.map((b, i) => (
-          <button key={b.slug} type="button" className={"bf-building" + (active === b.slug ? " bf-active" : "")} style={{ left: b.x + "%", height: b.height + "%", "--bf-color": b.color, "--bf-index": i } as React.CSSProperties} onClick={() => setActive(active === b.slug ? null : b.slug)} aria-pressed={active === b.slug} aria-label={"Reveal architecture of " + b.label}>
-            <span className="bf-building-top" />
-            <span className="bf-windows" aria-hidden="true" />
-            <span className="bf-circuit" aria-hidden="true"><i/><i/><i/></span>
-            <span className="bf-building-label">{b.label}</span>
-          </button>
-        ))}
-      </div>
-      <div className="bf-reveal" aria-live="polite">
-        {selected && project ? <><div><p className="bf-eyebrow">ARCHITECTURE REVEALED</p><h2>{selected.label}</h2><p>{selected.detail}</p><div className="bf-architecture" aria-label="Conceptual architecture"><span>Client</span><b>→</b><span>API</span><b>→</b><span>Data & services</span></div></div><Link className="bf-primary" href={"/projects/" + project.slug}>Explore case study ↗</Link><button type="button" className="bf-motion" onClick={() => setActive(null)}>Close</button></> : <p>✧ Select a building to reveal the software inside.</p>}
-      </div>
-    </section>
-  );
+export function ButterflyCity(){
+ const [progress,setProgress]=useState(0);
+ const [active,setActive]=useState(0);
+ const [paused,setPaused]=useState(false);
+ useEffect(()=>{
+ let frame=0;
+ const update=()=>{frame=0; const hero=document.getElementById("top"); if(hero)setProgress(Math.max(0,Math.min(1,window.scrollY/Math.max(1,hero.offsetHeight-window.innerHeight))));};
+ const scroll=()=>{if(!frame)frame=requestAnimationFrame(update)};
+ update();window.addEventListener("scroll",scroll,{passive:true});window.addEventListener("resize",scroll);return()=>{cancelAnimationFrame(frame);window.removeEventListener("scroll",scroll);window.removeEventListener("resize",scroll)};
+ },[]);
+ return <>
+ <section id="top" className="gold-origin" data-paused={paused}>
+ <div className="gold-stage">
+ <div className="gold-dust" aria-hidden="true"/>
+ <div className="gold-seed" style={{opacity:1-progress,transform:"scale("+(1+progress*3)+")"}}/>
+ <div className="gold-identity" style={{opacity:1-Math.max(0,(progress-.55)/.45)}}>
+ <p className="gold-kicker">THE INVISIBLE BUTTERFLY</p>
+ <h1>{siteConfig.name}</h1><p className="gold-role">{siteConfig.role}</p>
+ <p>{siteConfig.intro}</p><p>{siteConfig.supporting}</p>
+ </div>
+ <GoldenButterfly className="gold-born"/>
+ <div className="gold-bottom"><span>Scroll to begin ↓</span><button onClick={()=>setPaused(!paused)}>{paused?"Enable motion":"Pause motion"}</button><a href="#projects">Skip to projects</a></div>
+ </div></section>
+ <section id="projects" className="gold-projects">
+ <div className="gold-project-heading"><p className="gold-kicker">01 / SELECTED PROJECTS</p><ButterflyWords as="h2" text="A city of invisible systems"/><p>Explore the backend systems behind each building.</p></div>
+ <div className="gold-skyline" aria-label="Interactive project city">
+ <div className="gold-cityglow"/>
+ {projects.map((p,i)=><button key={p.slug} className={"gold-tower "+(active===i?"is-active":"")} style={{height:(52+(i%3)*14)+"%",left:(5+i*23)+"%"}} onClick={()=>setActive(i)} aria-pressed={active===i}>
+ <span className="gold-roof"/><span className="gold-windows"/><span className="gold-tower-name">{p.name}</span>
+ </button>)}
+ <GoldenButterfly className="gold-cityfly"/>
+ </div>
+ <div className="gold-project-detail" aria-live="polite">
+ <p className="gold-kicker">BUILDING {String(active+1).padStart(2,"0")}</p>
+ <h3>{projects[active].name}</h3><p>{projects[active].category}</p><p>{projects[active].summary}</p>
+ <p className="gold-stack">{projects[active].backendStack.join(" · ")}</p>
+ <div className="gold-links"><Link href={"/projects/"+projects[active].slug}>Explore case study ↗</Link>
+ {projects[active].githubUrl&&<a href={projects[active].githubUrl} target="_blank" rel="noreferrer">GitHub ↗</a>}
+ {projects[active].liveUrl&&<a href={projects[active].liveUrl} target="_blank" rel="noreferrer">Live project ↗</a>}</div>
+ </div>
+ </section>
+ </>;
 }
