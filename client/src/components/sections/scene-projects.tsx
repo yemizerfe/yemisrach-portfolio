@@ -34,12 +34,12 @@ export function SceneProjects() {
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {projects.map((p, i) => (
               <div
-                key={p.id ?? i}
+                key={p.slug ?? i}
                 className="rounded-xl border border-[#f0b429]/20 bg-[#050505]/60 p-5 transition hover:border-[#f0b429]/50"
               >
-                <h4 className="font-medium text-[#f5f0e6]">{p.title}</h4>
+                <h4 className="font-medium text-[#f5f0e6]">{p.name}</h4>
                 <p className="mt-2 text-xs text-[#f5f0e6]/50 line-clamp-2">
-                  {p.description}
+                  {p.tagline}
                 </p>
                 {p.liveUrl && (
                   <Link
