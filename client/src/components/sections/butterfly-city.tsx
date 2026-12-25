@@ -9,7 +9,6 @@ export function ButterflyCity(){
  const [progress,setProgress]=useState(0);
  const [active,setActive]=useState(0);
  const [paused,setPaused]=useState(false);
- const [manual,setManual]=useState(false);
  useEffect(()=>{
  let frame=0;
  const update=()=>{frame=0; const hero=document.getElementById("top"); if(hero)setProgress(Math.max(0,Math.min(1,window.scrollY/Math.max(1,hero.offsetHeight-window.innerHeight))));};
@@ -17,7 +16,7 @@ export function ButterflyCity(){
  update();window.addEventListener("scroll",scroll,{passive:true});window.addEventListener("resize",scroll);return()=>{cancelAnimationFrame(frame);window.removeEventListener("scroll",scroll);window.removeEventListener("resize",scroll)};
  },[]);
  useEffect(()=>{
- const update=()=>{const el=document.getElementById("projects");if(!el)return;const r=el.getBoundingClientRect();if(r.top<=0&&r.bottom>window.innerHeight){const p=Math.max(0,Math.min(.999,( -r.top)/Math.max(1,r.height-window.innerHeight)));setActive(Math.floor(p*projects.length));setManual(false);}};
+ const update=()=>{const el=document.getElementById("projects");if(!el)return;const r=el.getBoundingClientRect();if(r.top<=0&&r.bottom>window.innerHeight){const p=Math.max(0,Math.min(.999,( -r.top)/Math.max(1,r.height-window.innerHeight)));setActive(Math.floor(p*projects.length));}};
  window.addEventListener("scroll",update,{passive:true});return()=>window.removeEventListener("scroll",update);
  },[]);
  return <>
@@ -37,7 +36,7 @@ export function ButterflyCity(){
  <div className="gold-project-heading"><p className="gold-kicker">01 / SELECTED PROJECTS</p><ButterflyWords as="h2" text="A city of invisible systems"/><p>Explore the backend systems behind each building.</p></div>
  <div className="gold-skyline" aria-label="Interactive project city">
  <div className="gold-cityglow"/>
- {projects.map((p,i)=><button key={p.slug} className={"gold-tower "+(active===i?"is-active":"")} style={{height:(52+(i%3)*14)+"%",left:(5+i*23)+"%"}} onClick={()=>{setActive(i);setManual(true)}} aria-pressed={active===i}>
+ {projects.map((p,i)=><button key={p.slug} className={"gold-tower "+(active===i?"is-active":"")} style={{height:(52+(i%3)*14)+"%",left:(5+i*23)+"%"}} onClick={()=>{setActive(i)}} aria-pressed={active===i}>
  <span className="gold-roof"/><span className="gold-windows"/><span className="gold-tower-name">{p.name}</span>
  </button>)}
  <div className="gold-cityfly" style={{left:(10+active*23)+"%"}}><GoldenButterfly/></div>
