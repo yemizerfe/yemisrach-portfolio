@@ -10,16 +10,6 @@ function lines(value: unknown): string[] {
  if(value && typeof value==="object") return Object.entries(value).filter(([k])=>!["id","kind","status","src","url","href","image","images"].includes(k)).flatMap(([,v])=>lines(v));
  return [];
 }
-function Interior(){return <svg className="pf-interior" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
- <defs><linearGradient id="hall" x2="0" y2="1"><stop stopColor="#080a12"/><stop offset=".65" stopColor="#2e211d"/><stop offset="1" stopColor="#0b0b12"/></linearGradient><radialGradient id="portal"><stop stopColor="#ffce77" stopOpacity=".45"/><stop offset="1" stopColor="#b86c25" stopOpacity="0"/></radialGradient></defs>
- <rect width="1440" height="800" fill="url(#hall)"/>
- <ellipse cx="1000" cy="430" rx="480" ry="360" fill="url(#portal)"/>
- <path d="M0 0 L750 230 H1150 L1440 0 M0 800 L750 520 H1150 L1440 800" fill="#15131a" stroke="#99602d" strokeWidth="3"/>
- <path d="M750 230 H1150 V520 H750Z" fill="#17141a" stroke="#ffbd62" strokeWidth="4"/>
- {Array.from({length:8},(_,i)=>{const x=50+i*90;const y=20+i*26;return <g key={i} fill="none" stroke="#d28b41" opacity={.35+i*.07} strokeWidth="3"><path d={`M${x} ${y} V${800-i*35} L750 520 V230Z`}/><path d={`M${1440-i*35} ${i*26} V${800-i*30} L1150 520 V230Z`}/></g>})}
- {Array.from({length:12},(_,i)=><path key={i} d={`M${i*140} 800 L${750+i*36} 520`} stroke="#d89749" opacity=".4"/>)}
- <path d="M750 520 H1150 M750 230 H1150" stroke="#ffcc79" strokeWidth="7"/>
- </svg>}
 export function ProjectFilm({project}:{project:Project}){
  const root=useRef<HTMLElement>(null),fly=useRef<HTMLDivElement>(null),ink=useRef<HTMLDivElement>(null);
  const [scene,setScene]=useState(0);
