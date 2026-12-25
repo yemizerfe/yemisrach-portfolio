@@ -15,7 +15,7 @@ const chapters=[
  {id:"contact",title:"Contact",sub:"Let’s build something meaningful",body:siteConfig.availability}
 ];
 
-function City({district}:{district:number}){
+export function City({district}:{district:number}){
  const buildings=Array.from({length:34},(_,i)=>{
   const x=(i*137+31)%1500-40, w=38+(i*23)%80, h=85+(i*71+district*37)%260, y=650-h;
   return <g key={i} opacity={.35+(i%5)*.13}>
@@ -45,7 +45,7 @@ function City({district}:{district:number}){
  </svg>;
 }
 
-function Butterfly(){return <svg viewBox="0 0 240 180" className="gold-wing" aria-hidden="true">
+export function Butterfly(){return <svg viewBox="0 0 240 180" className="gold-wing" aria-hidden="true">
  <defs><linearGradient id="goldwing" x1="0" y1="1" x2=".8" y2="0"><stop stopColor="#ad570b"/><stop offset=".35" stopColor="#ffad16"/><stop offset=".7" stopColor="#ffe47d"/><stop offset="1" stopColor="#fff3b3"/></linearGradient>
  <filter id="glow"><feGaussianBlur stdDeviation="3"/></filter></defs>
  <g className="wing-pair" fill="url(#goldwing)" stroke="#ffe79b" strokeWidth="1.6">
@@ -80,12 +80,12 @@ export function GoldenJourney(){
  const reveal=Math.min(1,Math.max(0,(progress-i+.12)*2.8));
  if(ink.current)ink.current.style.setProperty("--ink",String(i===0?Math.min(1,Math.max(0,(progress-.16)*3.5)):reveal));
  const assemble=Math.min(1,progress*2.8);
- const tx=w*(.5+assemble*(.22*Math.sin(progress*1.9)+.08));
- const ty=h*(.5+assemble*(-.14+.12*Math.cos(progress*1.4)));
+ const tx=w*(.5+assemble*(.22*Math.sin(progress*1.9)+.08))+assemble*8*Math.sin(t*.0021);
+ const ty=h*(.5+assemble*(-.14+.12*Math.cos(progress*1.4)))+assemble*12*Math.sin(t*.003);
  if(!x){x=tx;y=ty}
  const ox=x,oy=y;x+=(tx-x)*(1-Math.exp(-dt/110));y+=(ty-y)*(1-Math.exp(-dt/110));
  b.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%) scale(${.04+.96*assemble})`;
- b.style.opacity=String(assemble);
+ el.style.setProperty("--assembly",String(assemble)); b.style.opacity=String(assemble); b.style.rotate=`${Math.sin(t*.002)*5+Math.cos(t*.0011)*3}deg`;
  if(assemble>.15)for(let n=0;n<5;n++)particles.push({x:x+(Math.random()-.5)*35,y:y+(Math.random()-.5)*24,vx:(ox-x)*.08+(Math.random()-.5)*.08,vy:(oy-y)*.08+(Math.random()-.5)*.08,life:1});
  ctx.clearRect(0,0,w,h);ctx.shadowColor="#ffad22";ctx.shadowBlur=10;
  for(let n=particles.length-1;n>=0;n--){const p=particles[n];p.life-=dt/900;if(p.life<=0){particles.splice(n,1);continue}p.x+=p.vx*dt;p.y+=p.vy*dt;ctx.fillStyle="rgba(255,196,67,"+p.life+")";ctx.beginPath();ctx.arc(p.x,p.y,1+p.life*1.5,0,Math.PI*2);ctx.fill()}
@@ -113,7 +113,7 @@ export function GoldenJourney(){
  .gold-wing{width:100%;overflow:visible;animation:flutter .45s ease-in-out infinite alternate;transform-origin:58% 65%}
  @keyframes flutter{from{transform:scaleY(1) rotate(-3deg)}to{transform:scaleY(.84) rotate(3deg)}}
  .cinema-dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
- .cinema-light{position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:#ffe6a0;box-shadow:0 0 15px 5px #ffb52a,0 0 45px 12px #e99b2c77;transform:translate(-50%,-50%)}
+ .cinema-light{position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:#ffe6a0;opacity:calc(1 - var(--assembly,0));box-shadow:0 0 15px 5px #ffb52a,0 0 45px 12px #e99b2c77;transform:translate(-50%,-50%)}
  .cinema-hint{position:absolute;bottom:24px;left:7%;font:11px monospace;letter-spacing:.2em;color:#e8bb78;text-transform:uppercase}
  @media(max-width:700px){.cinema-copy{width:86%;top:60%}.cinema-copy h1,.cinema-copy h2{font-size:2.7rem}.cinema-shade{background:#03040b99}}
  @media(prefers-reduced-motion:reduce){.gold-wing,.virtual-city{animation:none}.cinema-ink{clip-path:none}}
