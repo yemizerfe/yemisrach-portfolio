@@ -33,11 +33,11 @@ export function ProjectFilm({project}:{project:Project}){
  const target=Math.max(0,Math.min(count-1,-el.getBoundingClientRect().top/h));
  p+=(target-p)*(1-Math.exp(-dt/150));
  const n=Math.min(count-1,Math.floor(p+.4));if(n!==active){active=n;setScene(n)}
- const tx=w*(.12+.76*((p%1+1)%1)); // continuous flight across each scene
- const ty=h*(.34+.11*Math.sin(p*2.5)+.025*Math.sin(t/240));
- if(!x){x=tx;y=ty}x+=(tx-x)*(1-Math.exp(-dt/180));y+=(ty-y)*(1-Math.exp(-dt/180));
- b.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%) rotate(${5*Math.sin(t/370)}deg)`;
- if(ink.current)ink.current.style.setProperty("--write",String(Math.min(1,Math.max(0,(p-n+.12)*1.5))));
+ const tx=w*(.12+.72*(.5-.5*Math.cos(p*Math.PI)));
+ const ty=h*(.32+.10*Math.sin(p*2.5)+.025*Math.sin(t/240));
+ if(!x){x=tx;y=ty}x+=(tx-x)*(1-Math.exp(-dt/120));y+=(ty-y)*(1-Math.exp(-dt/120));
+ b.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%) rotate(${7*Math.sin(t/370)}deg)`;
+ if(ink.current)ink.current.style.setProperty("--write",String(n===0?1:Math.min(1,Math.max(0,(p-n+.4)*1.6))));
  raf=requestAnimationFrame(tick)};
  raf=requestAnimationFrame(tick);return()=>cancelAnimationFrame(raf);
  },[count]);
