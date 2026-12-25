@@ -32,3 +32,21 @@
 @keyframes gold-flight{0%,100%{transform:translate(0,0)}50%{transform:translate(50vw,25px)}}
 .gold-origin[data-paused=true] *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.gold-origin *,.gold-projects *,.bw-wrap *{animation:none!important;transition:none!important}.gold-origin{height:auto}.gold-stage{position:relative;min-height:75vh}.bw-word{opacity:1}}
+
+.gold-projects{height:320vh;padding:0;background:#050505}
+.gold-project-stage{position:sticky;top:0;height:100vh;overflow:auto;padding:5rem 5% 1rem;background:radial-gradient(ellipse at 50% 55%,#30200e,#080807 65%,#000)}
+.gold-project-heading h2{font-size:clamp(2rem,4vw,4rem);margin:.4rem 0}
+.gold-project-heading p{margin:.3rem 0}
+.gold-skyline{height:clamp(190px,38vh,450px);margin:.7rem auto}
+.gold-project-detail{padding:1rem 1.5rem}
+.gold-project-detail h3{font-size:1.8rem;margin:0}
+.gold-project-detail p{margin:.25rem 0}
+.gold-cityfly{animation:none;top:3%;transition:left .65s ease;filter:drop-shadow(0 0 12px #ffc83b)}
+.gold-cityfly svg,.writing-fly svg{width:100%;height:auto}
+.gold-born{top:22%;left:calc(50% - 50px)}
+.gold-born-cover{position:absolute;top:22%;left:calc(50% - 60px);width:120px;height:100px;background:radial-gradient(ellipse,#050505 20%,transparent 70%);pointer-events:none}
+.writing-fly{position:fixed;display:none;width:42px;z-index:20;pointer-events:none;transform:translate(-50%,-65%);filter:drop-shadow(0 0 8px #f6c342)}
+.writing-journey{position:relative}
+.writing-journey h2,.writing-journey h3,.writing-journey p{transition:clip-path .1s linear}
+@media(max-width:650px){.gold-project-stage{padding-top:5rem}.gold-project-detail{padding:.8rem}.gold-project-heading p{font-size:12px}.gold-cityfly{width:45px}.gold-tower{width:19%}.gold-tower-name{font-size:10px}.writing-fly{width:28px}}
+@media(prefers-reduced-motion:reduce){.gold-projects{height:auto}.gold-project-stage{position:relative;height:auto}.writing-fly{display:none!important}}
