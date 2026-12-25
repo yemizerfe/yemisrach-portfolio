@@ -32,18 +32,24 @@ export function City({district}:{district:number}){
 }
 
 export function Butterfly(){return <svg viewBox="0 0 240 180" className="gold-wing" aria-hidden="true">
- <defs><linearGradient id="goldwing" x1="0" y1="1" x2=".8" y2="0"><stop stopColor="#ad570b"/><stop offset=".35" stopColor="#ffad16"/><stop offset=".7" stopColor="#ffe47d"/><stop offset="1" stopColor="#fff3b3"/></linearGradient>
- <filter id="glow"><feGaussianBlur stdDeviation="3"/></filter></defs>
- <g className="wing-pair" fill="url(#goldwing)" stroke="#ffe79b" strokeWidth="1.6">
- <path d="M137 105 C118 55 86 14 48 8 Q36 8 43 30 Q38 43 47 55 Q42 71 58 81 Q50 91 61 102 Q82 119 123 119 Q78 110 57 125 Q47 140 68 153 Q96 172 133 130Z"/>
- <path d="M140 106 Q167 58 222 39 Q237 36 226 54 Q219 76 203 85 Q193 104 175 109 Q188 118 174 133 Q159 148 139 131Z"/>
- <g fill="none" stroke="#8b460c" strokeWidth="1.8">
- <path d="M137 109 Q94 42 46 13 M136 111 Q90 64 46 37 M135 113 Q93 85 51 62 M134 116 Q95 101 59 88 M134 120 Q89 126 60 129 M134 122 Q103 143 73 153 M140 112 Q180 66 224 42 M141 115 Q187 82 218 61 M141 118 Q179 98 200 88 M141 122 Q164 115 175 119"/>
+ <defs>
+ <linearGradient id="wing-gold" x1="0" y1="1" x2="1" y2="0"><stop stopColor="#743000"/><stop offset=".24" stopColor="#c77508"/><stop offset=".55" stopColor="#ffbc27"/><stop offset=".82" stopColor="#ffe586"/><stop offset="1" stopColor="#fff5c4"/></linearGradient>
+ <radialGradient id="wing-light"><stop stopColor="#fff4aa"/><stop offset="1" stopColor="#ed9c13" stopOpacity="0"/></radialGradient>
+ </defs>
+ <g className="wing-pair" fill="url(#wing-gold)" stroke="#ffd36c" strokeWidth="1.2">
+ <path d="M120 100 C103 63 74 20 25 9 Q9 6 15 25 Q9 39 22 50 Q15 65 31 75 Q28 91 48 99 Q71 112 113 115 C87 106 52 111 39 128 Q30 144 50 157 Q69 177 94 163 Q111 151 120 126Z"/>
+ <path d="M120 100 C137 63 166 20 215 9 Q231 6 225 25 Q231 39 218 50 Q225 65 209 75 Q212 91 192 99 Q169 112 127 115 C153 106 188 111 201 128 Q210 144 190 157 Q171 177 146 163 Q129 151 120 126Z"/>
+ <g fill="none" stroke="#854509" strokeWidth="1.4" opacity=".8">
+ {[-1,1].map(d=><g key={d} transform={d===-1?"translate(240 0) scale(-1 1)":""}>
+ <path d="M119 110 Q75 42 18 15 M119 112 Q68 60 20 38 M118 115 Q67 80 30 67 M117 117 Q75 99 46 93 M118 122 Q73 124 43 132 M118 125 Q86 145 57 158 M118 128 Q101 150 83 163"/>
+ </g>)}
  </g>
- {Array.from({length:13},(_,i)=><circle key={i} cx={45+i*3.7} cy={17+i*6.5} r="2.2" fill="#fff0a0" stroke="none"/>)}
+ {[-1,1].map(d=><g key={d} transform={d===-1?"translate(240 0) scale(-1 1)":""}>
+ {Array.from({length:9},(_,i)=><ellipse key={i} cx={20+i*5} cy={23+i*8.2} rx="2.2" ry="3.2" fill="#fff0a4" stroke="none"/>)}
+ </g>)}
  </g>
- <path d="M139 104 Q146 81 139 65 M141 105 Q153 82 165 74" stroke="#ffeaa2" strokeWidth="2" fill="none"/>
- <ellipse cx="138" cy="119" rx="5" ry="20" transform="rotate(25 138 119)" fill="#ffe48c"/>
+ <path d="M119 100 Q112 82 104 74 M121 100 Q128 82 136 74" stroke="#ffe6a0" strokeWidth="1.8" fill="none"/>
+ <ellipse cx="120" cy="116" rx="4.5" ry="19" fill="#ffdc70"/>
  </svg>}
 
 export function GoldenJourney(){
@@ -68,7 +74,7 @@ export function GoldenJourney(){
  if(ink.current)ink.current.style.setProperty("--ink",String(written));
  const assemble=Math.min(1,progress*2.8);
  let tx=w*(.5+assemble*(.22*Math.sin(progress*1.9)+.08))+assemble*8*Math.sin(t*.0021);
- const writing=ink.current?.querySelector("h1,h2");
+ const writing=ink.current;
  if(writing && assemble>.8 && written>0 && written<1){const r=writing.getBoundingClientRect();tx=r.left+r.width*written;}
  let ty=h*(.5+assemble*(-.14+.12*Math.cos(progress*1.4)))+assemble*12*Math.sin(t*.003);
  if(writing && assemble>.8 && written>0 && written<1){const r=writing.getBoundingClientRect();ty=r.top+r.height*.55;}
@@ -100,13 +106,13 @@ export function GoldenJourney(){
  .cinema-copy{position:absolute;left:7%;top:48%;transform:translateY(-50%);width:min(550px,48%);z-index:3}
  .cinema-copy h1,.cinema-copy h2{font:normal clamp(2.8rem,6vw,6rem)/1.05 Georgia,serif;color:#ffda8a;text-shadow:0 0 25px #e9933a77;margin:16px 0}
  .cinema-copy p{font-size:clamp(1rem,1.5vw,1.25rem);line-height:1.6;max-height:35vh;overflow:auto}
- .cinema-ink{mask-image:linear-gradient(90deg,#000 0%,#000 calc(var(--ink,1)*100%),transparent calc(var(--ink,1)*100% + 2%));}
+ .cinema-ink{mask-image:linear-gradient(90deg,#000 0%,#000 calc(var(--ink,1)*100%),transparent calc(var(--ink,1)*100% + 2%));
  .cinema-kicker{font:12px monospace;letter-spacing:.25em;text-transform:uppercase;color:#e7b968}
  .cinema-actions{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px}
  .cinema-actions button,.cinema-actions a{background:none;border:0;border-bottom:1px solid #b98643;color:#ffdc98;padding:8px 0;cursor:pointer;text-decoration:none;font:inherit}
  .cinema-fly{position:absolute;left:0;top:0;width:clamp(110px,17vw,245px);z-index:4;pointer-events:none;will-change:transform;filter:drop-shadow(0 0 8px #ffb328) drop-shadow(0 0 20px #e98b0b)}
  .gold-wing{width:100%;overflow:visible;filter:drop-shadow(0 0 5px #ffcf69)}
- .wing-pair{transform-origin:138px 118px;animation:flutter .22s ease-in-out infinite alternate}
+ .wing-pair{transform-origin:120px 116px;animation:flutter .22s ease-in-out infinite alternate}
  @keyframes flutter{from{transform:scaleY(1) rotate(-3deg)}to{transform:scaleY(.84) rotate(3deg)}}
  .cinema-dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
  .cinema-light{position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:#ffe6a0;opacity:calc(1 - var(--assembly,0));box-shadow:0 0 15px 5px #ffb52a,0 0 45px 12px #e99b2c77;transform:translate(-50%,-50%)}
