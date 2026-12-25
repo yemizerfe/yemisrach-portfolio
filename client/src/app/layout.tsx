@@ -8,6 +8,7 @@ import { Atmosphere } from "@/components/shared/atmosphere";
 import { BackendGraphBackdrop } from "@/components/shared/backend-graph-backdrop";
 import { CanvasBackdrop } from "@/components/shared/canvas-backdrop";
 import { CinematicHost } from "@/components/shared/cinematic-host";
+import { ButterflyScene } from "@/components/cinematic/butterfly-scene";
 import { EngravingBackdrop } from "@/components/shared/engraving-backdrop";
 import { MeshBackdrop } from "@/components/shared/mesh-backdrop";
 import { defaultMetadata, siteUrl } from "@/lib/seo";
@@ -71,6 +72,7 @@ export default function RootLayout({
             never moves it; reduced motion gets one composed frame, and no
             WebGL means it never mounts. */}
         <CinematicHost />
+        <ButterflyScene />
         {/* Atmosphere: the vignette and grain that give the navy its depth. */}
         <Atmosphere />
 
