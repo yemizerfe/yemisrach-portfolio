@@ -77,7 +77,7 @@ export function GoldenJourney(){
  progress+=(target-progress)*(1-Math.exp(-dt/160));
  const i=Math.min(chapters.length-1,Math.floor(progress+.45));
  if(i!==active){active=i;setIndex(i)}
- const reveal=Math.min(1,Math.max(0,(progress-i+.12)*2.8));
+ const reveal=Math.min(1,Math.max(0,(progress-i+.12)*1.35));
  if(ink.current)ink.current.style.setProperty("--ink",String(i===0?Math.min(1,Math.max(0,(progress-.16)*3.5)):reveal));
  const assemble=Math.min(1,progress*2.8);
  const tx=w*(.5+assemble*(.22*Math.sin(progress*1.9)+.08))+assemble*8*Math.sin(t*.0021);
@@ -85,7 +85,7 @@ export function GoldenJourney(){
  if(!x){x=tx;y=ty}
  const ox=x,oy=y;x+=(tx-x)*(1-Math.exp(-dt/110));y+=(ty-y)*(1-Math.exp(-dt/110));
  b.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%) scale(${.04+.96*assemble})`;
- el.style.setProperty("--assembly",String(assemble)); b.style.opacity=String(assemble); b.style.rotate=`${Math.sin(t*.002)*5+Math.cos(t*.0011)*3}deg`;
+ el.style.setProperty("--assembly",String(assemble)); b.style.opacity=String(assemble); el.style.setProperty("--seed",String(Math.max(0,1-assemble))); b.style.rotate=`${Math.sin(t*.002)*5+Math.cos(t*.0011)*3}deg`;
  if(assemble>.15)for(let n=0;n<5;n++)particles.push({x:x+(Math.random()-.5)*35,y:y+(Math.random()-.5)*24,vx:(ox-x)*.08+(Math.random()-.5)*.08,vy:(oy-y)*.08+(Math.random()-.5)*.08,life:1});
  ctx.clearRect(0,0,w,h);ctx.shadowColor="#ffad22";ctx.shadowBlur=10;
  for(let n=particles.length-1;n>=0;n--){const p=particles[n];p.life-=dt/900;if(p.life<=0){particles.splice(n,1);continue}p.x+=p.vx*dt;p.y+=p.vy*dt;ctx.fillStyle="rgba(255,196,67,"+p.life+")";ctx.beginPath();ctx.arc(p.x,p.y,1+p.life*1.5,0,Math.PI*2);ctx.fill()}
@@ -123,7 +123,7 @@ export function GoldenJourney(){
  <div className="cinema-stage">
  {index>0&&<City key={index} district={index}/>}
  {index>0&&<div className="cinema-shade"/>}
- {index===0&&<div className="cinema-light"/>}
+ {index===0&&<div className="cinema-light" style={{opacity:"var(--seed, 1)"}}/>}
  <canvas ref={dust} className="cinema-dust"/>
  <div ref={fly} className="cinema-fly"><Butterfly/></div>
  <div className="cinema-copy" key={s.id}>
