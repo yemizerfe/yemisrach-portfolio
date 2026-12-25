@@ -24,5 +24,5 @@
 @keyframes bf-flap{from{transform:scaleX(.75)}to{transform:scaleX(1)}}
 .bf-reveal{max-width:1200px;padding:1rem 6%;margin:0 auto;min-height:5rem;color:#c5cce0}.bf-reveal h2{font-size:1.6rem;color:white}.bf-reveal p{margin:.2rem 0}
 .bf-hero[data-motion="off"] *{animation-play-state:paused!important}
-@media(prefers-reduced-motion:reduce){.bf-hero *{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.bf-hero *{animation:none!important;transition:none!important}
 @media(max-width:600px){.bf-hero{padding-top:7rem}.bf-building{width:19%}.bf-city{height:310px}.bf-building-label{font-size:.65rem}.bf-butterfly{top:8%}}
