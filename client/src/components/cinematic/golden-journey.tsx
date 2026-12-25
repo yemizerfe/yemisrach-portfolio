@@ -33,14 +33,7 @@ function Butterfly() {
    sync(); mq.addEventListener("change",sync); document.addEventListener("visibilitychange",sync);
    return()=>{cancelAnimationFrame(frame);window.removeEventListener("gold-write",begin);mq.removeEventListener("change",sync);document.removeEventListener("visibilitychange",sync)};
  },[]);
- return <div ref={ref} aria-hidden="true" className="gold-butterfly"><svg viewBox="0 0 160 120">
- <defs><linearGradient id="goldwing" x2=".8" y2="1"><stop stopColor="#fff4ba"/><stop offset=".4" stopColor="#ffcc43"/><stop offset="1" stopColor="#a85b0a"/></linearGradient></defs>
- <g className="gold-wing"><path d="M80 63 C55 3 9 0 8 23 C5 49 33 66 58 70 C24 61 21 94 43 103 C58 109 75 86 80 63Z" fill="url(#goldwing)" stroke="#ffe18b" strokeWidth="2"/>
- <path d="M80 63 Q43 29 15 24 M80 63 Q43 45 18 43 M80 63 Q49 64 35 84 M80 63 Q60 78 45 99" stroke="#94500d" strokeWidth="1.5" fill="none"/></g>
- <g className="gold-wing"><path d="M80 63 C105 3 151 0 152 23 C155 49 127 66 102 70 C136 61 139 94 117 103 C102 109 85 86 80 63Z" fill="url(#goldwing)" stroke="#ffe18b" strokeWidth="2"/>
- <path d="M80 63 Q117 29 145 24 M80 63 Q117 45 142 43 M80 63 Q111 64 125 84 M80 63 Q100 78 115 99" stroke="#94500d" strokeWidth="1.5" fill="none"/></g>
- <ellipse cx="80" cy="65" rx="4" ry="18" fill="#fff0b0"/><path d="M78 49 Q70 34 65 33 M82 49 Q90 34 95 33" fill="none" stroke="#ffdc80" strokeWidth="2"/>
- </svg></div>;
+ return <div ref={ref} aria-hidden="true" className="gold-butterfly"><img src="/golden-butterfly.webp" alt="" style={{width:"100%",height:"auto",display:"block",filter:"drop-shadow(0 0 8px #ffb52b)"}}/></div>;
 }
 
 function WritingTitle({text}:{text:string}) {
