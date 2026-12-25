@@ -1,25 +1,21 @@
-import { About } from "@/components/sections/about";
-import { Contact } from "@/components/sections/contact";
-import { Engineering } from "@/components/sections/engineering";
-import { Hero } from "@/components/sections/hero";
-import { SelectedProjects } from "@/components/sections/selected-projects";
-import { SkillsConstellation } from "@/components/cinematic/skills-constellation";
+import { SceneHero } from "@/components/sections/scene-hero";
+import { SceneProjects } from "@/components/sections/scene-projects";
+import { SceneAbout } from "@/components/sections/scene-about";
+import { SceneSkills } from "@/components/sections/scene-skills";
+import { SceneContact } from "@/components/sections/scene-contact";
 import { ExperienceTimeline } from "@/components/cinematic/experience-timeline";
 import { EducationTower } from "@/components/cinematic/education-tower";
-import { FinalPortal } from "@/components/cinematic/final-portal";
 
 export default function HomePage() {
   return (
     <>
-      <Hero />
-      <SelectedProjects />
-      <Engineering />
-      <SkillsConstellation />
-      <About />
+      <SceneHero />
+      <SceneProjects />
+      <SceneAbout />
       <ExperienceTimeline />
       <EducationTower />
-      <Contact />
-      <FinalPortal />
+      <SceneSkills />
+      <SceneContact />
     </>
   );
 }
