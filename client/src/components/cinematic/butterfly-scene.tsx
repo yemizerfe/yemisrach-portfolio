@@ -17,9 +17,9 @@ function Butterfly() {
     geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
     const mat = new THREE.PointsMaterial({
       color: "#f5c542",
-      size: 0.08,
+      size: 0.12,
       transparent: true,
-      opacity: 0.7,
+      opacity: 0.8,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -60,34 +60,34 @@ function Butterfly() {
     <group>
       <primitive object={trail} />
       <group ref={group}>
-        <mesh ref={leftWing} position={[-0.18, 0, 0]}>
-          <planeGeometry args={[0.5, 0.35]} />
+        <mesh ref={leftWing} position={[-0.28, 0, 0]}>
+          <planeGeometry args={[0.8, 0.5]} />
           <meshStandardMaterial
             color="#f0b429"
             emissive="#f5c542"
-            emissiveIntensity={0.6}
+            emissiveIntensity={1.4}
             side={THREE.DoubleSide}
             transparent
-            opacity={0.95}
+            opacity={0.98}
           />
         </mesh>
-        <mesh ref={rightWing} position={[0.18, 0, 0]}>
-          <planeGeometry args={[0.5, 0.35]} />
+        <mesh ref={rightWing} position={[0.28, 0, 0]}>
+          <planeGeometry args={[0.8, 0.5]} />
           <meshStandardMaterial
             color="#f0b429"
             emissive="#f5c542"
-            emissiveIntensity={0.6}
+            emissiveIntensity={1.4}
             side={THREE.DoubleSide}
             transparent
-            opacity={0.95}
+            opacity={0.98}
           />
         </mesh>
         <mesh>
-          <sphereGeometry args={[0.06, 16, 16]} />
+          <sphereGeometry args={[0.12, 16, 16]} />
           <meshStandardMaterial
             color="#f5f0e6"
             emissive="#f5c542"
-            emissiveIntensity={1.2}
+            emissiveIntensity={2.0}
           />
         </mesh>
       </group>
@@ -190,11 +190,10 @@ export function ButterflyScene() {
         dpr={[1, 1.5]}
         gl={{ antialias: true, alpha: true }}
       >
-        <color attach="background" args={["#03050a"]} />
-        <fog attach="fog" args={["#03050a", 6, 18]} />
-        <ambientLight intensity={0.3} />
-        <pointLight position={[3, 2, 4]} intensity={1.2} color="#f0b429" />
-        <pointLight position={[-3, 1, 2]} intensity={0.6} color="#c9922a" />
+        <fog attach="fog" args={["#03050a", 10, 24]} />
+        <ambientLight intensity={0.4} />
+        <pointLight position={[3, 2, 4]} intensity={2.0} color="#f0b429" />
+        <pointLight position={[-3, 1, 2]} intensity={1.0} color="#c9922a" />
         <Stars
           radius={60}
           depth={40}
