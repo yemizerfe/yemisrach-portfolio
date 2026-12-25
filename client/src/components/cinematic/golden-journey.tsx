@@ -78,10 +78,14 @@ export function GoldenJourney(){
  const i=Math.min(chapters.length-1,Math.floor(progress+.45));
  if(i!==active){active=i;setIndex(i)}
  const reveal=Math.min(1,Math.max(0,(progress-i+.12)*1.35));
- if(ink.current)ink.current.style.setProperty("--ink",String(i===0?Math.min(1,Math.max(0,(progress-.16)*3.5)):reveal));
+ const written=i===0?Math.min(1,Math.max(0,(progress-.16)*3.5)):reveal;
+ if(ink.current)ink.current.style.setProperty("--ink",String(written));
  const assemble=Math.min(1,progress*2.8);
- const tx=w*(.5+assemble*(.22*Math.sin(progress*1.9)+.08))+assemble*8*Math.sin(t*.0021);
- const ty=h*(.5+assemble*(-.14+.12*Math.cos(progress*1.4)))+assemble*12*Math.sin(t*.003);
+ let tx=w*(.5+assemble*(.22*Math.sin(progress*1.9)+.08))+assemble*8*Math.sin(t*.0021);
+ const writing=ink.current?.querySelector("h1,h2");
+ if(writing && assemble>.8 && written>0 && written<1){const r=writing.getBoundingClientRect();tx=r.left+r.width*written;}
+ let ty=h*(.5+assemble*(-.14+.12*Math.cos(progress*1.4)))+assemble*12*Math.sin(t*.003);
+ if(writing && assemble>.8 && written>0 && written<1){const r=writing.getBoundingClientRect();ty=r.top+r.height*.55;}
  if(!x){x=tx;y=ty}
  const ox=x,oy=y;x+=(tx-x)*(1-Math.exp(-dt/110));y+=(ty-y)*(1-Math.exp(-dt/110));
  b.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%) scale(${.04+.96*assemble})`;
@@ -110,7 +114,7 @@ export function GoldenJourney(){
  .cinema-actions{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px}
  .cinema-actions button,.cinema-actions a{background:none;border:0;border-bottom:1px solid #b98643;color:#ffdc98;padding:8px 0;cursor:pointer;text-decoration:none;font:inherit}
  .cinema-fly{position:absolute;left:0;top:0;width:clamp(110px,17vw,245px);z-index:4;pointer-events:none;will-change:transform;filter:drop-shadow(0 0 8px #ffb328) drop-shadow(0 0 20px #e98b0b)}
- .gold-wing{width:100%;overflow:visible;animation:flutter .45s ease-in-out infinite alternate;transform-origin:58% 65%}
+ .gold-wing{width:100%;overflow:visible;animation:flutter .28s ease-in-out infinite alternate;transform-origin:58% 65%}
  @keyframes flutter{from{transform:scaleY(1) rotate(-3deg)}to{transform:scaleY(.84) rotate(3deg)}}
  .cinema-dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
  .cinema-light{position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:#ffe6a0;opacity:calc(1 - var(--assembly,0));box-shadow:0 0 15px 5px #ffb52a,0 0 45px 12px #e99b2c77;transform:translate(-50%,-50%)}
