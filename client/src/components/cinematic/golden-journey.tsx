@@ -53,6 +53,39 @@ export function City({district}:{district:number}){
  </div>;
 }
 
+export function PalaceHall({district=0}:{district?:number}){
+ const colors=["#e7b966","#a7c9ff","#bda0ef","#f3bc72","#80d9c8"];
+ const light=colors[district%colors.length];
+ return <div className="palace-hall" aria-hidden="true">
+ <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+ <defs>
+ <linearGradient id="ph-wall" x2=".8" y2="1"><stop stopColor="#55435a"/><stop offset=".5" stopColor="#211e32"/><stop offset="1" stopColor="#0b1020"/></linearGradient>
+ <linearGradient id="ph-floor" x2=".2" y2="1"><stop stopColor="#66505a"/><stop offset="1" stopColor="#151326"/></linearGradient>
+ <linearGradient id="ph-pillar" x2="1" y2="0"><stop stopColor="#151527"/><stop offset=".22" stopColor="#564050"/><stop offset=".48" stopColor="#92715e"/><stop offset=".7" stopColor="#493447"/><stop offset="1" stopColor="#18172a"/></linearGradient>
+ <radialGradient id="ph-light"><stop stopColor={light} stopOpacity=".8"/><stop offset=".35" stopColor={light} stopOpacity=".22"/><stop offset="1" stopColor={light} stopOpacity="0"/></radialGradient>
+ <linearGradient id="ph-door" x2="0" y2="1"><stop stopColor="#fce0a1"/><stop offset=".4" stopColor={light}/><stop offset="1" stopColor="#463754"/></linearGradient>
+ </defs>
+ <rect width="1600" height="900" fill="url(#ph-wall)"/>
+ <path d="M0 0 L640 235 H1120 L1600 0Z" fill="#161526"/>
+ <path d="M0 900 L640 550 H1120 L1600 900Z" fill="url(#ph-floor)"/>
+ <path d="M640 235 H1120 V550 H640Z" fill="#332b40" stroke="#987255" strokeWidth="8"/>
+ <ellipse cx="900" cy="470" rx="420" ry="340" fill="url(#ph-light)"/>
+ <path d="M805 550 V370 Q805 290 880 254 Q955 290 955 370 V550Z" fill="#161426" stroke="#a57a56" strokeWidth="16"/>
+ <path d="M824 550 V374 Q824 308 880 280 Q936 308 936 374 V550Z" fill="url(#ph-door)"/>
+ <path d="M880 287 V550 M824 390 H936" stroke="#64495b" strokeWidth="5"/>
+ {Array.from({length:13},(_,i)=><path key={i} d={`M${i*145-120} 900 L${640+i*40} 550`} stroke="#c39468" opacity=".27" strokeWidth="2"/>)}
+ {Array.from({length:6},(_,i)=><path key={i} d={`M${i*65} ${580+i*i*12} H${1600-i*65}`} stroke="#ad8365" opacity=".25"/>)}
+ {[0,1,2,3].map(i=>{const x=35+i*145, top=20+i*52, bottom=890-i*76, w=105-i*15;return <g key={i}>
+ <path d={`M${x} ${top} h${w} V${bottom} h-${w}Z`} fill="url(#ph-pillar)" stroke="#765c5b" strokeWidth="2"/>
+ <path d={`M${x-12} ${top} h${w+24} v18 h-${w+24}Z M${x-10} ${bottom-28} h${w+20} v28 h-${w+20}Z`} fill="#6d5051"/>
+ <path d={`M${x+8} ${top+30} V${bottom-40}`} stroke="#c18e66" opacity=".45" strokeWidth="3"/>
+ </g>})}
+ {[0,1,2].map(i=>{const x=1510-i*120,top=10+i*55,bottom=900-i*80;return <g key={i}><path d={`M${x} ${top} h70 V${bottom} h-70Z`} fill="url(#ph-pillar)"/><path d={`M${x-8} ${bottom-25} h86 v25 h-86Z`} fill="#6d5051"/></g>})}
+ {Array.from({length:32},(_,i)=><circle key={i} cx={500+(i*137)%850} cy={80+(i*83)%590} r={i%4===0?2.5:1.3} fill={light} opacity=".65"/>)}
+ </svg><div className="realm-mist"/><div className="realm-vignette"/>
+ </div>;
+}
+
 export function Butterfly(){return <svg viewBox="0 0 240 180" className="gold-wing" aria-hidden="true">
  <defs>
  <linearGradient id="wing-gold" x1="0" y1="1" x2="1" y2="0"><stop stopColor="#743000"/><stop offset=".24" stopColor="#c77508"/><stop offset=".55" stopColor="#ffbc27"/><stop offset=".82" stopColor="#ffe586"/><stop offset="1" stopColor="#fff5c4"/></linearGradient>
@@ -120,6 +153,7 @@ export function GoldenJourney(){
  .cinema-atmosphere{position:absolute;inset:0;background:radial-gradient(ellipse at 75% 55%,#ffae3020,transparent 55%),linear-gradient(180deg,#03051055,transparent 50%,#100a0bcc);mix-blend-mode:screen}
  .cinema-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 65% 45%,transparent 35%,#03040bb0 100%)}
  @keyframes film-reveal{from{opacity:0;transform:scale(1.13)}to{opacity:1;transform:scale(1)}}
+ .palace-hall{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#171526;animation:city-in 1.4s ease both}
  .fantasy-realm{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#101329;animation:city-in 1.5s ease both}
  .realm-art{width:100%;height:100%;display:block}
  .realm-mist{position:absolute;inset:-10%;background:radial-gradient(ellipse at 70% 72%,color-mix(in srgb,var(--realm-glow) 20%,transparent),transparent 40%);animation:mist-drift 12s ease-in-out infinite alternate;mix-blend-mode:screen}
@@ -153,7 +187,7 @@ export function GoldenJourney(){
  <div className="cinema-track" style={{height:chapters.length*100+"vh"}}>
  {chapters.map((ch,i)=><div key={ch.id} id={"film-"+ch.id} style={{position:"absolute",top:i*100+"vh",width:1}}/>)}
  <div className="cinema-stage">
- {index>0&&<City key={index} district={index}/>}
+ {index>0&&(index===1||index===2?<City key={index} district={index}/>:<PalaceHall key={index} district={index}/>)}
  {index>0&&<div className="cinema-shade"/>}
  {index===0&&<div className="cinema-light" style={{opacity:"var(--seed, 1)"}}/>}
  <canvas ref={dust} className="cinema-dust"/>
