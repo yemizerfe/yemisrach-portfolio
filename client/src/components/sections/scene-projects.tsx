@@ -32,9 +32,9 @@ export function SceneProjects() {
           </div>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            {projects.map((p) => (
+            {projects.map((p, i) => (
               <div
-                key={p.id}
+                key={p.id ?? i}
                 className="rounded-xl border border-[#f0b429]/20 bg-[#050505]/60 p-5 transition hover:border-[#f0b429]/50"
               >
                 <h4 className="font-medium text-[#f5f0e6]">{p.title}</h4>
