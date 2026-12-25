@@ -16,7 +16,7 @@ import { siteConfig } from "@/data/site";
  */
 export function SelectedProjects() {
   return (
-    <Section id="projects" labelledBy="projects-heading">
+    <Section id="project-index" labelledBy="projects-heading">
       <div className="flex flex-col gap-12 lg:gap-14">
         <SectionHeading
           id="projects-heading"
