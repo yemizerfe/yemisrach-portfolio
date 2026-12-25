@@ -46,7 +46,7 @@ function Butterfly() {
      const t=(now-start)/1000, w=window.innerWidth, h=window.innerHeight;
      const x=w*(.72+.17*Math.sin(t*.38)), y=h*(.32+.15*Math.sin(t*.64));
      let px=x, py=y;
-     if(writing){const p=Math.min(1,(now-writing.start)/1600); const rect=writing.rect; px=rect.left+rect.width*p-35; py=rect.top+rect.height*.65-35; if(p>=1) writing=null;}
+     if(writing){const p=Math.min(1,(now-writing.start)/1500); const rect=writing.rect; px=rect.left+rect.width*p-45; py=rect.top+rect.height*.65-35; if(p>=1) writing=null;}
      el.style.transform=`translate3d(${px}px,${py}px,0) rotate(${Math.sin(t*.6)*13}deg)`;
      frame=requestAnimationFrame(draw);
    };
