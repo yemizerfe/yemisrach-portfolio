@@ -16,40 +16,34 @@ const chapters=[
 ];
 
 export function City({district}:{district:number}){
- const hues=["#f5b657","#8edcfa","#c5a0ff","#f5b657","#8be5ce","#d5a5ff","#f5b657"];
- const glow=hues[district%hues.length];
+ const glow="#f6bc55";
+ const buildings=[[-35,280,150,470],[95,390,125,360],[210,300,125,450],[325,410,110,340],[425,330,125,420],[535,245,125,505],[650,355,115,395],[750,290,120,460],[860,390,120,360],[965,240,145,510],[1095,345,120,405],[1200,275,135,475],[1320,365,125,385],[1430,235,180,515]];
  return <div className="fantasy-realm" aria-hidden="true" key={district} style={{"--realm-glow":glow} as React.CSSProperties}>
  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" className="realm-art">
  <defs>
- <linearGradient id="realm-sky" x2=".25" y2="1"><stop stopColor="#080b24"/><stop offset=".5" stopColor="#272044"/><stop offset="1" stopColor="#d18b62"/></linearGradient>
- <linearGradient id="realm-stone" x2=".8" y2="1"><stop stopColor="#514263"/><stop offset=".5" stopColor="#201d38"/><stop offset="1" stopColor="#090f24"/></linearGradient>
- <linearGradient id="realm-roof" x2="1" y2="1"><stop stopColor="#a4788b"/><stop offset=".45" stopColor="#4b365c"/><stop offset="1" stopColor="#15152d"/></linearGradient>
- <radialGradient id="realm-halo"><stop stopColor={glow} stopOpacity=".7"/><stop offset=".4" stopColor={glow} stopOpacity=".18"/><stop offset="1" stopColor={glow} stopOpacity="0"/></radialGradient>
- <linearGradient id="realm-water" x2="0" y2="1"><stop stopColor="#ab756b"/><stop offset="1" stopColor="#090e25"/></linearGradient>
+ <linearGradient id="ny-sky" x2=".1" y2="1"><stop stopColor="#070d20"/><stop offset=".55" stopColor="#303044"/><stop offset="1" stopColor="#b47b50"/></linearGradient>
+ <linearGradient id="ny-wall" x2="1" y2=".2"><stop stopColor="#101827"/><stop offset=".5" stopColor="#344051"/><stop offset="1" stopColor="#151c2a"/></linearGradient>
+ <linearGradient id="ny-side" x2="1" y2="0"><stop stopColor="#222e3d"/><stop offset="1" stopColor="#090f1d"/></linearGradient>
+ <linearGradient id="ny-road" x2="0" y2="1"><stop stopColor="#54434a"/><stop offset="1" stopColor="#080d17"/></linearGradient>
+ <radialGradient id="ny-glow"><stop stopColor="#ffc976" stopOpacity=".48"/><stop offset="1" stopColor="#eaa45c" stopOpacity="0"/></radialGradient>
  </defs>
- <rect width="1600" height="900" fill="url(#realm-sky)"/>
- <circle cx="1110" cy="260" r="320" fill="url(#realm-halo)"/>
- <circle cx="1110" cy="260" r="91" fill={glow} opacity=".82"/>
- <circle cx="1110" cy="260" r="106" fill="none" stroke={glow} opacity=".4"/>
- {Array.from({length:130},(_,i)=><circle key={i} cx={(i*137+37)%1600} cy={(i*79+17)%470} r={i%5===0?2:1} fill="#fff0c7" opacity={.25+(i%7)*.09}/>)}
- <path d="M0 475 L120 330 215 405 340 290 450 420 590 320 730 455 850 340 980 450 1100 345 1220 430 1390 300 1600 430 V700 H0Z" fill="#35304f" opacity=".8"/>
- <path d="M0 560 Q170 420 330 510 T650 480 T970 500 T1300 470 T1600 500 V740 H0Z" fill="#24233e"/>
- <rect y="665" width="1600" height="235" fill="url(#realm-water)"/>
- {Array.from({length:26},(_,i)=><path key={i} d={`M${650+(i*73)%600} ${690+i*8} h${30+(i*29)%140}`} stroke={glow} opacity={.12+(i%4)*.06} strokeWidth="2"/>)}
- <g transform="translate(830 0)">
- {[[0,420,105,240],[105,350,120,310],[220,265,130,395],[350,365,110,295],[455,410,115,250]].map(([x,y,w,h],i)=><g key={i}>
- <path d={`M${x} ${y} h${w} v${h} h-${w}Z`} fill="url(#realm-stone)" stroke="#8d6d80" strokeWidth="2"/>
- <path d={`M${x-15} ${y} Q${x+w*.25} ${y-22} ${x+w/2} ${y-110} Q${x+w*.75} ${y-22} ${x+w+15} ${y}Z`} fill="url(#realm-roof)" stroke={glow} strokeOpacity=".55" strokeWidth="2"/>
- <path d={`M${x+w/2} ${y-110} v-24`} stroke={glow} strokeWidth="3"/>
- {Array.from({length:3},(_,j)=><path key={j} d={`M${x+20+j*(w-35)/3} ${y+42} q8 -18 16 0 v29 h-16Z`} fill={glow} opacity=".8"/>)}
+ <rect width="1600" height="900" fill="url(#ny-sky)"/>
+ <circle cx="1020" cy="330" r="360" fill="url(#ny-glow)"/>
+ {Array.from({length:70},(_,i)=><circle key={i} cx={(i*137)%1600} cy={(i*71)%350} r="1" fill="#e5d5b6" opacity=".6"/>)}
+ {buildings.map(([x,y,w,h],i)=><g key={i}>
+ <path d={`M${x} ${y} h${w} v${h} h-${w}Z`} fill="url(#ny-wall)" stroke="#59606a" strokeWidth="1"/>
+ <path d={`M${x+w} ${y} l18 -12 v${h} l-18 12Z`} fill="url(#ny-side)"/>
+ <path d={`M${x-3} ${y} h${w+6} v-8 h-${w+6}Z`} fill="#52525a"/>
+ {Array.from({length:Math.floor(h/24)-1},(_,r)=>Array.from({length:Math.floor(w/17)-1},(_,c)=><rect key={r*20+c} x={x+9+c*17} y={y+15+r*24} width="8" height="13" fill={(r*13+c*7+i*11)%9<5?"#e7b66b":"#202a39"} opacity={(r+c+i)%4===0?.55:.9}/>))}
  </g>)}
- <path d="M-45 660 Q250 615 610 660 L590 700 Q250 735 -25 700Z" fill="#14152c" stroke="#6b5366" strokeWidth="3"/>
- </g>
- <path d="M0 720 Q160 610 340 715 T690 735 Q850 710 960 760 L0 900Z" fill="#11162b"/>
- <path d="M1600 690 Q1490 650 1410 745 L1330 900 H1600Z" fill="#11162b"/>
- <path d="M0 0 H1600 V65 Q1420 5 1310 60 T1020 40 Q850 0 690 70 T340 40 Q160 10 0 110Z" fill="#090d21" opacity=".8"/>
- </svg>
- <div className="realm-mist"/><div className="realm-vignette"/>
+ <g><path d="M735 365 V245 H755 V205 H775 V170 H790 V128 H800 V72 H805 V128 H815 V170 H830 V205 H850 V245 H870 V365Z" fill="url(#ny-wall)" stroke="#6d7480" strokeWidth="2"/>
+ <path d="M790 170 L800 128 805 72 815 170Z" fill="#e8c37d"/><path d="M755 245 H850 M775 205 H830 M790 170 H815" stroke="#e7b96c" strokeWidth="4"/>
+ {Array.from({length:7},(_,i)=><path key={i} d={`M${750+i*17} 260 v85`} stroke="#e4ae5f" strokeWidth="4" opacity=".8"/>)}</g>
+ <path d="M0 710 L650 650 H950 L1600 710 V900 H0Z" fill="url(#ny-road)"/>
+ <path d="M650 650 L250 900 M950 650 L1350 900 M800 660 V900" stroke="#c49b68" opacity=".55" strokeWidth="3"/>
+ {Array.from({length:24},(_,i)=><path key={i} d={`M${i*79%1500} ${730+i*7} h${25+i%5*12}`} stroke="#e4a85d" opacity=".23" strokeWidth="3"/>)}
+ <path d="M0 0 H1600 V40 Q1200 5 900 40 T0 65Z" fill="#080d19" opacity=".5"/>
+ </svg><div className="realm-mist"/><div className="realm-vignette"/>
  </div>;
 }
 
