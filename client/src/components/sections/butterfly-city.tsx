@@ -41,8 +41,8 @@ export function ButterflyCity(){
    if(e.key==="Tab"){const nodes=Array.from(document.querySelectorAll<HTMLElement>(".gold-room button,.gold-room a[href]"));const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus()}}};
   window.addEventListener("keydown",key);return()=>{document.body.style.overflow=previous;window.removeEventListener("keydown",key);trigger.current?.focus()};
  },[inside]);
- const enter=(i:number,el:HTMLButtonElement)=>{trigger.current=el;setActive(i);setInside(i)};
- const goCity=()=>{setPortal(true);window.setTimeout(()=>{city.current?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});setPortal(false)},650)};
+ const enter=(i:number,el:HTMLButtonElement)=>{trigger.current=el;setActive(i);if(paused){setInside(i);return;}setPortal(true);window.setTimeout(()=>{setInside(i);setPortal(false)},650)};
+ const goCity=()=>{if(paused){city.current?.scrollIntoView({behavior:"auto"});return;}setPortal(true);window.setTimeout(()=>{city.current?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});setPortal(false)},650)};
  const p=inside===null?null:projects[inside];
  return <>
  <section id="top" ref={hero} className="gold-origin" data-paused={paused}>
@@ -54,10 +54,10 @@ export function ButterflyCity(){
  <h1>{siteConfig.name}</h1><p className="gold-role">{siteConfig.role}</p>
  <p>{siteConfig.intro}</p><p>{siteConfig.supporting}</p>
  </div>
- <div className="gold-hero-flight" style={{left:(50+Math.sin(progress*Math.PI*2)*18)+"%",top:(23+progress*51)+"%",opacity:Math.min(1,progress*5),transform:"translate(-50%,-50%) rotate("+(progress*30-15)+"deg)"}}><GoldenButterfly/></div>
+ <div className="gold-hero-flight" style={{left:(50+Math.sin(progress*Math.PI*2)*18)+"%",top:(23+progress*51)+"%",opacity:paused?0:Math.min(1,progress*5),transform:"translate(-50%,-50%) rotate("+(progress*30-15)+"deg)"}}><GoldenButterfly/></div>
  <div className="gold-bottom"><span>Scroll to follow ↓</span><button onClick={()=>setPaused(!paused)}>{paused?"Enable motion":"Pause motion"}</button><button onClick={goCity}>Enter the city ↗</button></div>
  </div></section>
- <section id="projects" ref={city} className="gold-projects"><div className="gold-project-stage">
+ <section id="projects" ref={city} className="gold-projects" data-paused={paused}><div className="gold-project-stage">
  <div className="gold-project-heading"><p className="gold-kicker">01 / SELECTED PROJECTS</p><ButterflyWords as="h2" text="A city of invisible systems"/><p>Follow the butterfly. Choose a building to enter its project room.</p></div>
  <div className="gold-skyline" aria-label="Interactive project city"><div className="gold-cityglow"/>
  {projects.map((item,i)=><button key={item.slug} className={"gold-tower "+(active===i?"is-active":"")} style={{height:(52+(i%3)*14)+"%",left:(5+i*23)+"%"}} onMouseEnter={()=>setActive(i)} onFocus={()=>setActive(i)} onClick={e=>enter(i,e.currentTarget)}>
@@ -70,7 +70,7 @@ export function ButterflyCity(){
  <p className="gold-stack">{projects[active].backendStack.join(" · ")}</p>
  <div className="gold-links"><button onClick={e=>enter(active,e.currentTarget)}>Enter building →</button><Link href={"/projects/"+projects[active].slug}>Case study ↗</Link></div></div>
  </div></section>
- {p&&<div className="gold-room" role="dialog" aria-modal="true" aria-label={p.name+" project room"}>
+ {p&&<div className="gold-room" data-paused={paused} role="dialog" aria-modal="true" aria-label={p.name+" project room"}>
  <div className="gold-room-inner"><button ref={closeRef} className="gold-room-close" onClick={()=>setInside(null)}>← Back to city</button>
  <div className="gold-room-art" aria-hidden="true"><div className="gold-room-hall"/><div className="gold-room-butterfly"><GoldenButterfly/></div></div>
  <div className="gold-room-copy"><p className="gold-kicker">PROJECT ROOM / {String((inside??0)+1).padStart(2,"0")}</p><h2>{p.name}</h2><p>{p.category}</p><p>{p.summary}</p><p className="gold-stack">{p.backendStack.join(" · ")}</p>
