@@ -26,3 +26,5 @@
 .bf-hero[data-motion="off"] *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.bf-hero *{animation:none!important;transition:none!important}
 @media(max-width:600px){.bf-hero{padding-top:7rem}.bf-building{width:19%}.bf-city{height:310px}.bf-building-label{font-size:.65rem}.bf-butterfly{top:8%}}
+
+.bf-architecture{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin-top:.8rem}.bf-architecture span{border:1px solid #6b76a2;border-radius:.4rem;background:#141c35;padding:.4rem .7rem;color:#e2dfff;font:500 .75rem monospace}.bf-architecture b{color:#a99aff}.bf-building:focus-visible,.bf-controls :focus-visible,.bf-reveal :focus-visible{outline:2px solid white;outline-offset:4px}
