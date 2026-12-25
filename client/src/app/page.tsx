@@ -1,7 +1,8 @@
 import { About } from "@/components/sections/about";
 import { Contact } from "@/components/sections/contact";
 import { Engineering } from "@/components/sections/engineering";
-import { Hero } from "@/components/sections/hero";
+import { ButterflyCity } from "@/components/sections/butterfly-city";
+import "./butterfly.css";
 import { SelectedProjects } from "@/components/sections/selected-projects";
 
 /**
@@ -17,7 +18,7 @@ import { SelectedProjects } from "@/components/sections/selected-projects";
 export default function HomePage() {
   return (
     <>
-      <Hero />
+      <ButterflyCity />
       <SelectedProjects />
       <Engineering />
       <About />
