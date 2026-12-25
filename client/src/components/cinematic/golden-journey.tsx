@@ -1,102 +1,120 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { projects } from "@/data/projects";
-import { siteConfig } from "@/data/site";
+import { siteConfig, contactChannels } from "@/data/site";
+import { aboutIntro, aboutJourney, aboutWorkingToward, education } from "@/data/about";
+import { engineeringAreas } from "@/data/engineering-areas";
 
-const gold = "#ffc65c";
+const scenes = [
+ {id:"top", label:"The awakening", title:siteConfig.name, sub:siteConfig.role, body:siteConfig.intro, image:"photo-1519501025264-65ba15a82390"},
+ {id:"journey", label:"01 / The city", title:"Building invisible systems", sub:"A backend engineering journey", body:siteConfig.supporting, image:"photo-1480714378408-67cf0d13bc1b"},
+ {id:"projects", label:"02 / Projects", title:"The project district", sub:"Enter the buildings", body:"Explore the systems behind each project.", image:"photo-1486406146926-c627a92ad1ab"},
+ ...projects.map(p=>({id:"project-"+p.slug,label:"Project / "+p.name,title:p.name,sub:p.tagline,body:"Explore the engineering case study.",image:"photo-1486406146926-c627a92ad1ab",href:"/projects/"+p.slug})),
+ {id:"engineering",label:"03 / Engineering",title:"The systems chamber",sub:"Backend architecture & technology",body:engineeringAreas.map(a=>a.title+" — "+a.applied.join(", ")).join(" • "),image:"photo-1518770660439-4636190af475"},
+ {id:"about",label:"04 / About",title:"About me",sub:education.degree,body:[...aboutIntro.paragraphs.map(p=>typeof p==="string"?p:p.before+p.emphasis+p.after),...aboutJourney.paragraphs,...aboutWorkingToward.paragraphs].join(" "),image:"photo-1519608487953-e999c86e7455"},
+ {id:"contact",label:"05 / Contact",title:"Contact",sub:"Let’s build something meaningful",body:siteConfig.availability,image:"photo-1519501025264-65ba15a82390"}
+];
 
-
-// Photographic city backdrop; decorative layers never intercept navigation.
-function Skyline({ district = false }: {district?:boolean}) {
- return <div aria-hidden="true" style={{position:"absolute",inset:0,backgroundImage: `linear-gradient(0deg,rgba(13,8,4,.30),rgba(5,7,14,.08)),url("https://images.unsplash.com/${district ? "photo-1486406146926-c627a92ad1ab" : "photo-1519501025264-65ba15a82390"}?auto=format&fit=crop&w=2200&q=85")`,backgroundSize:"cover",backgroundPosition:"center",filter:"sepia(.32) saturate(1.25)",animation:"city-drift 32s ease-in-out infinite alternate"}}/>;
+function ButterflyArt(){
+ return <svg viewBox="0 0 200 150" aria-hidden="true" className="bf-art">
+ <defs><linearGradient id="wing" x1="0" y1="1" x2="1" y2="0"><stop stopColor="#a94d08"/><stop offset=".45" stopColor="#ffb923"/><stop offset=".8" stopColor="#fff2a0"/><stop offset="1" stopColor="#e98b0c"/></linearGradient></defs>
+ <g className="bf-left" fill="url(#wing)" stroke="#ffdc69" strokeWidth="1.6">
+ <path d="M99 82 Q75 14 20 8 Q7 10 18 39 Q27 67 76 91 Q31 72 23 91 Q22 119 58 133 Q84 134 99 92Z"/>
+ <g fill="none" stroke="#8b480c" strokeWidth="1.5"><path d="M97 85 Q54 40 20 12 M96 87 Q49 60 17 37 M96 89 Q55 78 31 62 M95 91 Q50 98 26 93 M96 92 Q63 112 39 120 M96 93 Q77 121 59 132"/></g>
+ </g>
+ <g className="bf-right" fill="url(#wing)" stroke="#ffdc69" strokeWidth="1.6">
+ <path d="M101 82 Q125 14 180 8 Q193 10 182 39 Q173 67 124 91 Q169 72 177 91 Q178 119 142 133 Q116 134 101 92Z"/>
+ <g fill="none" stroke="#8b480c" strokeWidth="1.5"><path d="M103 85 Q146 40 180 12 M104 87 Q151 60 183 37 M104 89 Q145 78 169 62 M105 91 Q150 98 174 93 M104 92 Q137 112 161 120 M104 93 Q123 121 141 132"/></g>
+ </g>
+ <path d="M100 76 Q90 56 82 52 M100 76 Q110 56 118 52" stroke="#ffe79a" fill="none" strokeWidth="2"/><ellipse cx="100" cy="90" rx="5" ry="19" fill="#fff0a0"/>
+ </svg>;
 }
-
-function Butterfly() {
- const ref=useRef<HTMLDivElement>(null);
+export function GoldenJourney(){
+ const root=useRef<HTMLDivElement>(null), canvas=useRef<HTMLCanvasElement>(null), butterfly=useRef<HTMLDivElement>(null), copy=useRef<HTMLDivElement>(null);
+ const [index,setIndex]=useState(0);
  useEffect(()=>{
-  const el=ref.current; if(!el) return;
-  const mq=window.matchMedia("(prefers-reduced-motion: reduce)");
-  let frame=0, last=0, x=0, y=0, angle=0, initialized=false;
-  let writing: {target:HTMLElement; start:number; fromX:number; fromY:number} | null=null;
-  const begin=(e:Event)=>{const target=(e as CustomEvent<HTMLElement>).detail; writing={target,start:performance.now(),fromX:x,fromY:y};};
-  window.addEventListener("gold-write",begin);
+  const el=root.current, c=canvas.current, b=butterfly.current, txt=copy.current;
+  if(!el||!c||!b||!txt)return;
+  const ctx=c.getContext("2d");if(!ctx)return;
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+  let frame=0,last=0,x=0,y=0,initialized=false,active=-1;
+  const dust:{x:number;y:number;life:number;vx:number;vy:number}[]=[];
+  const resize=()=>{const d=Math.min(devicePixelRatio||1,2);c.width=innerWidth*d;c.height=innerHeight*d;ctx.setTransform(d,0,0,d,0,0);};
+  resize();window.addEventListener("resize",resize);
   const draw=(now:number)=>{
-   const dt=Math.min(50,now-(last||now)); last=now;
-   const t=now/1000,w=window.innerWidth,h=window.innerHeight;
-   const size=el.offsetWidth;
-   // A continuous figure-eight over the skyline, with no teleport at the loop boundary.
-   let tx=w*(.64+.27*Math.sin(t*.42)), ty=h*(.35+.16*Math.sin(t*.84+.6));
-   if(writing){
-    const r=writing.target.getBoundingClientRect();
-    const p=Math.min(1,(now-writing.start)/1500);
-    const ease=p*p*(3-2*p);
-    const lineX=r.left+r.width*p-size*.72, lineY=r.top+r.height*.65-size*.48;
-    const enter=Math.min(1,p*5); const blend=enter*enter*(3-2*enter);
-    tx=writing.fromX*(1-blend)+lineX*blend; ty=writing.fromY*(1-blend)+lineY*blend;
-    if(p>=1) writing=null;
-   }
+   const dt=Math.min(40,now-(last||now));last=now;
+   const h=innerHeight,w=innerWidth;
+   const pos=Math.max(0,Math.min(scenes.length-1,el.getBoundingClientRect().top*-1/h));
+   const i=Math.min(scenes.length-1,Math.floor(pos+.45));
+   if(i!==active){active=i;setIndex(i);}
+   const phase=pos-Math.floor(pos), intro=Math.min(1,pos*2.5);
+   const tx=w*(pos<.4?.5+.2*intro:.7+.17*Math.sin(pos*2.1));
+   const ty=h*(pos<.4?.5-.18*intro:.35+.16*Math.cos(pos*1.7));
    if(!initialized){x=tx;y=ty;initialized=true;}
-   const k=1-Math.exp(-dt/115), dx=tx-x, dy=ty-y;
-   x+=dx*k;y+=dy*k;
-   const desired=Math.max(-22,Math.min(22,dx*.45+Math.sin(t*2)*4));
-   angle+=(desired-angle)*(1-Math.exp(-dt/180));
-   el.style.transform=`translate3d(${x}px,${y}px,0) rotate(${angle}deg)`;
+   const k=reduced.matches?1:1-Math.exp(-dt/125);
+   x+=(tx-x)*k;y+=(ty-y)*k;
+   b.style.transform="translate3d("+x+"px,"+y+"px,0) translate(-50%,-50%) scale("+(.15+.85*intro)+")";
+   b.style.opacity=String(1);
+   if(txt)txt.style.setProperty("--reveal",String(i===0?Math.min(1,Math.max(0,(pos-.12)*5)):Math.min(1,phase*4+.2)));
+   if(!reduced.matches&&intro>.2&&dt>0){for(let j=0;j<3;j++)dust.push({x:x+(Math.random()-.5)*30,y:y+(Math.random()-.5)*20,life:1,vx:(Math.random()-.5)*.06,vy:(Math.random()-.5)*.06});}
+   ctx.clearRect(0,0,w,h);
+   for(let j=dust.length-1;j>=0;j--){const p=dust[j];p.life-=dt/1000;if(p.life<=0){dust.splice(j,1);continue;}p.x+=p.vx*dt;p.y+=p.vy*dt;ctx.fillStyle="rgba(255,193,53,"+p.life*.85+")";ctx.beginPath();ctx.arc(p.x,p.y,1+p.life*2,0,Math.PI*2);ctx.fill();}
    frame=requestAnimationFrame(draw);
   };
-  const sync=()=>{cancelAnimationFrame(frame);last=0;if(!mq.matches&&!document.hidden)frame=requestAnimationFrame(draw);};
-  sync();mq.addEventListener("change",sync);document.addEventListener("visibilitychange",sync);
-  return()=>{cancelAnimationFrame(frame);window.removeEventListener("gold-write",begin);mq.removeEventListener("change",sync);document.removeEventListener("visibilitychange",sync);};
+  frame=requestAnimationFrame(draw);return()=>{cancelAnimationFrame(frame);window.removeEventListener("resize",resize);};
  },[]);
- return <div ref={ref} aria-hidden="true" className="gold-butterfly"><img src="/golden-butterfly.webp" alt="" style={{width:"100%",height:"auto",display:"block",filter:"drop-shadow(0 0 8px #ffb52b)"}}/></div>;
-}
-
-function WritingTitle({text}:{text:string}) {
- const ref=useRef<HTMLHeadingElement>(null);
- useEffect(()=>{
-   const el=ref.current;if(!el||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-   const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){window.dispatchEvent(new CustomEvent("gold-write",{detail:el}));el.classList.add("write-on");observer.disconnect()}},{threshold:.2});
-   observer.observe(el);return()=>observer.disconnect();
- },[]);
- return <h1 ref={ref} className="gold-writing">{text}</h1>;
-}
-
-export function GoldenJourney(){
- return <div className="gold-journey">
+ const scene=scenes[index];
+ const jump=(id:string)=>{document.getElementById("scene-"+id)?.scrollIntoView({behavior:"smooth"});};
+ return <div ref={root} className="film">
  <style>{`
- .gold-journey{background:#060912;color:#fff1d6;overflow:hidden}
- .gold-scene{position:relative;min-height:90vh;display:flex;align-items:center;isolation:isolate;overflow:hidden}
- .gold-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,6,13,.94),rgba(3,6,13,.7) 43%,rgba(3,6,13,.05));z-index:-1}
- .gold-copy{position:relative;z-index:1;max-width:760px;padding:110px 7vw 80px}
- .gold-copy h1,.gold-copy h2{font-family:Georgia,serif;color:#ffcf72;font-size:clamp(2.5rem,6vw,6rem);line-height:1.05;letter-spacing:-.035em}
- .gold-copy p{font-size:clamp(1rem,1.5vw,1.3rem);line-height:1.7;margin:1.2rem 0;color:#f4e5ce}
- .gold-kicker{font:12px monospace;letter-spacing:.24em;text-transform:uppercase;color:#ffcc70}
- .gold-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
- .gold-actions a,.gold-project{border:1px solid #ae7837;border-radius:8px;padding:12px 20px;color:#ffda91;background:#100e0cbb;text-decoration:none;transition:background .2s}
- .gold-actions a:hover,.gold-project:hover{background:#4c3018}
- .gold-butterfly{position:fixed;left:0;top:0;width:clamp(65px,9vw,140px);z-index:45;pointer-events:none;filter:drop-shadow(0 0 12px #ffb52b) drop-shadow(0 0 25px #f49b25);will-change:transform}
- .gold-butterfly:before{content:"";position:absolute;right:80%;top:55%;width:110px;height:3px;background:linear-gradient(90deg,transparent,#ffd16b);box-shadow:0 0 14px #ffb329;transform:rotate(12deg);border-radius:50%}
- @keyframes city-drift{from{transform:scale(1.02) translateX(-.5%)}to{transform:scale(1.12) translateX(1%)}}
- .gold-butterfly img{animation:butterfly-breathe 1.1s ease-in-out infinite alternate;transform-origin:65% 48%}
- @keyframes butterfly-breathe{from{transform:scaleY(1)}to{transform:scaleY(.92)}}
- .gold-wing{transform-origin:80px 63px;animation:gold-flap .35s ease-in-out infinite alternate}
- @keyframes gold-flap{to{transform:scaleX(.65)}}
- .gold-writing.write-on{animation:gold-write 1.6s ease-out both}
- @keyframes gold-write{from{clip-path:inset(0 100% 0 0);filter:brightness(2)}to{clip-path:inset(0 0 0 0);filter:brightness(1)}}
- .gold-buildings{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:40px 6vw 80px;background:#090c14}
- .gold-project{display:flex;flex-direction:column;justify-content:end;min-height:250px;background:linear-gradient(180deg,#151b27,#302115 80%,#100d0a);box-shadow:inset 0 0 24px #b47a2929,0 0 20px #f7b64a15;border-radius:6px 6px 0 0}
- .gold-project{position:relative;overflow:hidden;border-radius:0;min-height:320px;clip-path:polygon(8% 9%,50% 0,92% 9%,100% 100%,0 100%);padding:30px 20px 20px;background:linear-gradient(90deg,#11151e,#4c3520 48%,#15151a 52%,#090b12);border-top:2px solid #ffcc70}
- .gold-project:before{content:"";position:absolute;inset:25px 12px 100px;background:repeating-linear-gradient(90deg,transparent 0 13px,#ffbe5355 14px 17px,transparent 18px 26px),repeating-linear-gradient(0deg,transparent 0 15px,#ffbe5333 16px 19px,transparent 20px 25px);mask-image:linear-gradient(black,transparent);pointer-events:none}
- .gold-project strong{position:relative;font-family:Georgia,serif;font-size:1.6rem;color:#ffd17a}
- .gold-project small{color:#e7d3b3;line-height:1.5;margin-top:8px}
- @media(max-width:700px){.gold-buildings{grid-template-columns:repeat(2,minmax(0,1fr))}.gold-copy{padding:100px 6vw 50px}.gold-scene:after{background:linear-gradient(90deg,#03060de8,#03060d70)}.gold-butterfly{width:65px}}
- @media(prefers-reduced-motion:reduce){.gold-wing,.gold-writing.write-on,.gold-butterfly img{animation:none}.gold-butterfly{display:none}}
+ .film{background:#030407;color:#f6e5c8;position:relative}
+ .film-track{height:${scenes.length*100}vh;position:relative}
+ .film-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#030407;isolation:isolate}
+ .film-bg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:-2;animation:film-in 1s ease both}
+ .film-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,4,7,.92),rgba(3,4,7,.55) 43%,rgba(3,4,7,.08)),linear-gradient(0deg,#03040788,transparent 30%)}
+ @keyframes film-in{from{opacity:0;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
+ .film-copy{position:absolute;left:7vw;top:50%;transform:translateY(-50%);width:min(560px,48vw);z-index:3}
+ .film-copy .eyebrow{font:12px monospace;letter-spacing:.25em;color:#f6bf5e;text-transform:uppercase}
+ .film-copy h1,.film-copy h2{font:normal clamp(2.6rem,6vw,6rem)/1.05 Georgia,serif;color:#ffd37a;margin:20px 0;text-shadow:0 0 28px #d88a2633}
+ .film-copy p{font-size:clamp(1rem,1.5vw,1.25rem);line-height:1.65;max-height:35vh;overflow:auto}
+ .film-copy .sub{color:#f9d69a;font-size:1.15rem}
+ .film-ink{clip-path:inset(0 calc((1 - var(--reveal,1))*100%) 0 0)}
+ .film-nav{position:absolute;top:20px;left:5vw;right:5vw;display:flex;gap:18px;justify-content:flex-end;z-index:5;flex-wrap:wrap}
+ .film button,.film a{color:#ffdb92;cursor:pointer}
+ .film-nav button{background:#08090c88;border:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+ .film-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px}
+ .film-links a{border-bottom:1px solid #ad7839;text-decoration:none;padding:6px 0}
+ .film-butterfly{position:absolute;top:0;left:0;width:clamp(70px,12vw,170px);z-index:4;pointer-events:none;will-change:transform;filter:drop-shadow(0 0 9px #ffb01b) drop-shadow(0 0 22px #e78a0b)}
+ .bf-art{width:100%;overflow:visible}
+ .bf-left,.bf-right{transform-box:fill-box;animation:wingbeat .48s ease-in-out infinite alternate}
+ .bf-left{transform-origin:right center}.bf-right{transform-origin:left center}
+ @keyframes wingbeat{from{transform:scaleX(1)}to{transform:scaleX(.52)}}
+ .film-dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+ .film-light{position:absolute;left:50%;top:50%;width:9px;height:9px;border-radius:50%;background:#ffe29a;box-shadow:0 0 12px 5px #ffb523,0 0 45px 14px #f6921a88;transform:translate(-50%,-50%);z-index:1}
+ .film-hint{position:absolute;bottom:25px;left:7vw;color:#e7bd77;font:11px monospace;letter-spacing:.2em;text-transform:uppercase}
+ .film-marker{position:absolute;width:1px;pointer-events:none}
+ @media(max-width:700px){.film-copy{width:85vw;left:7vw;top:58%}.film-nav{gap:8px}.film-copy h1,.film-copy h2{font-size:2.8rem}.film-bg:after{background:linear-gradient(90deg,#030407dc,#03040755)}}
+ @media(prefers-reduced-motion:reduce){.bf-left,.bf-right,.film-bg{animation:none}.film-ink{clip-path:none}}
  `}</style>
- <Butterfly/>
- <section id="top" className="gold-scene"><div className="absolute inset-0 -z-10"><Skyline/></div>
- <div className="gold-copy"><div className="gold-kicker">The awakening · Ethiopia</div><WritingTitle text={siteConfig.name}/><p style={{color:gold}}>{siteConfig.role}</p><p>{siteConfig.intro}</p><p>{siteConfig.supporting}</p>
- <div className="gold-actions"><a href="#projects">Explore projects</a><Link href={siteConfig.resumePath}>View resume</Link><a href="#contact">Contact me</a></div></div></section>
- <section id="projects" className="gold-scene"><div className="absolute inset-0 -z-10"><Skyline district/></div><div className="gold-copy"><div className="gold-kicker">The project skyline</div><h2>Explore my work</h2><p>Enter a project to explore its engineering case study.</p></div></section>
- <div className="gold-buildings">{projects.map(p=><Link key={p.slug} href={`/projects/${p.slug}`} className="gold-project"><strong>{p.name}</strong><small>{p.tagline}</small><small>Enter project →</small></Link>)}</div>
- </div>;
+ <div className="film-track">
+ {scenes.map((s,i)=><div key={s.id} id={"scene-"+s.id} className="film-marker" style={{top:i*100+"vh"}}/>)}
+ <div className="film-stage">
+ {index>0&&<div key={scene.id} className="film-bg" style={{backgroundImage:"url(https://images.unsplash.com/"+scene.image+"?auto=format&fit=crop&w=2200&q=85)"}}/>}
+ {index===0&&<div className="film-light"/>}
+ <canvas ref={canvas} className="film-dust"/>
+ <div ref={butterfly} className="film-butterfly"><ButterflyArt/></div>
+ <nav className="film-nav" aria-label="Journey chapters">{[["top","Home"],["projects","Projects"],["engineering","Skills"],["about","About"],["contact","Contact"]].map(([id,label])=><button key={id} onClick={()=>jump(id)}>{label}</button>)}</nav>
+ <div ref={copy} className="film-copy" key={scene.id}>
+ <div className="film-ink"><div className="eyebrow">{scene.label}</div>
+ {index===0?<h1>{scene.title}</h1>:<h2>{scene.title}</h2>}
+ <div className="sub">{scene.sub}</div><p>{scene.body}</p></div>
+ <div className="film-links">
+ {index===0&&<><Link href={siteConfig.resumePath}>View resume</Link><button onClick={()=>jump("projects")}>Explore projects →</button></>}
+ {scene.id==="projects"&&projects.map(p=><button key={p.slug} onClick={()=>jump("project-"+p.slug)}>{p.name} →</button>)}
+ {"href" in scene&&<Link href={scene.href as string}>Enter project →</Link>}
+ {scene.id==="contact"&&contactChannels.map(ch=><a key={ch.id} href={ch.href}>{ch.label} ↗</a>)}
+ </div></div>
+ <div className="film-hint">{index===scenes.length-1?"End of journey":"Scroll to continue ↓"}</div>
+ </div></div></div>;
 }
