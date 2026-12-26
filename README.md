@@ -1,8 +1,8 @@
-# Yemisrach Zerfe - Portfolio
+# Yemisrach Zerfe | Backend Engineering Portfolio
 
 <p align="center"><img src="docs/screenshot.jpg" alt="Portfolio home page" /></p>
 
-Personal portfolio that presents my backend engineering work, selected case studies and a working contact form.
+A cinematic, interactive portfolio showcasing backend engineering, secure APIs, databases, and real-world software projects. A golden butterfly travels through a futuristic city, representing the flow of information between interconnected systems.
 
 **Live site:** https://yemisrach-portfolio.vercel.app
 
@@ -17,6 +17,28 @@ The site has two independent parts:
 
 - **client/**: static-first pages for home, case studies (`/projects/[slug]`, including CEOOO, EstatePlus, NexusGuard and weTalk), resume, sitemap and robots. Contact validation and a rate limit also run in the browser.
 - **server/**: `POST /api/contact` and `GET /healthz`. It repeats the same validation on the server, applies a per-client rate limit and delivers the message through EmailJS. It answers `503` when delivery credentials are missing instead of claiming success.
+
+## Creative direction
+
+The portfolio uses a cinematic city as a visual metaphor for backend infrastructure:
+
+- Buildings represent independent services and systems.
+- The butterfly represents information moving through the city.
+- Light trails represent data flowing between services.
+- Entering buildings reveals the systems and projects behind the interface.
+
+### Recommended visual palette
+
+| Element | Color |
+|---|---|
+| Headings | Warm ivory `#FFF4DC` |
+| Highlights and accents | Golden amber `#FFC857` |
+| Body text | Light gray `#E5E7EB` |
+| Secondary text | Soft slate `#B8C2D1` |
+| Text surfaces | Dark navy `#101827` |
+| Borders | Slate `#475569` |
+
+Use dark overlays behind text to maintain contrast against the blue city lighting. The palette is a design recommendation, not a claim that these styles are already implemented.
 
 ## Tech stack
 
