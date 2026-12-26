@@ -7,7 +7,9 @@ import { Navbar } from "@/components/layout/navbar";
 import { Atmosphere } from "@/components/shared/atmosphere";
 import { BackendGraphBackdrop } from "@/components/shared/backend-graph-backdrop";
 import { CanvasBackdrop } from "@/components/shared/canvas-backdrop";
-import { CinematicHost } from "@/components/shared/cinematic-host";
+import { ButterflyScene } from "@/components/cinematic/butterfly-scene";
+import { GoldenButterfly } from "@/components/cinematic/golden-butterfly";
+import { MagicWand } from "@/components/cinematic/magic-wand";
 import { EngravingBackdrop } from "@/components/shared/engraving-backdrop";
 import { MeshBackdrop } from "@/components/shared/mesh-backdrop";
 import { defaultMetadata, siteUrl } from "@/lib/seo";
@@ -64,13 +66,11 @@ export default function RootLayout({
           <CanvasBackdrop />
           <BackendGraphBackdrop variant="page" />
         </div>
-        {/* The cinematic 3D room: a lazy-loaded React Three Fiber scene
-            (obsidian core subject, three-point rig in the brand's lights,
-            foreground shards, depth fog) fixed behind everything. Its camera
-            drifts on its own clock and leans with the pointer — page scrolling
-            never moves it; reduced motion gets one composed frame, and no
-            WebGL means it never mounts. */}
-        <CinematicHost />
+        {/* The cinematic 3D room: a golden butterfly flying over a golden
+            city, fixed behind everything. */}
+        <ButterflyScene />
+        <GoldenButterfly />
+        <MagicWand />
         {/* Atmosphere: the vignette and grain that give the navy its depth. */}
         <Atmosphere />
 

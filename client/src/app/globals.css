@@ -28,9 +28,9 @@
 ------------------------------------------------------------------ */
 @theme static {
   /* --- The navy base ------------------------------------------------ */
-  --color-background: #05070f;
-  --color-foreground: #f3f5fb;
-  --color-foreground-subtle: #8f9ab4;
+  --color-background: #03050a;
+  --color-foreground: #f5f0e6;
+  --color-foreground-subtle: #b8a98a;
 
   /* Slightly lifted navy used for raised bands (section tones, headers) */
   --color-surface-raised: #080d1c;
@@ -73,15 +73,15 @@
    * Each family carries a solid "mark" value for dots, rules and numbers,
    * plus a lighter "soft" value that clears contrast for text on navy.
    */
-  --color-accent: #e0b978;
-  --color-accent-soft: #f4ddb2;
+  --color-accent: #f0b429;
+  --color-accent-soft: #f7d98a;
   --color-accent-foreground: #0d1426;
 
-  --color-accent-violet: #8b5cf6;
-  --color-accent-violet-soft: #d0c2ff;
+  --color-accent-violet: #c9922a;
+  --color-accent-violet-soft: #f0d6a0;
 
-  --color-accent-cyan: #22d3ee;
-  --color-accent-cyan-soft: #b0f0ff;
+  --color-accent-cyan: #f5a623;
+  --color-accent-cyan-soft: #fcd9a0;
 
   --color-accent-emerald: #10b981;
   --color-accent-emerald-soft: #a9f2d3;
@@ -1390,4 +1390,3 @@
     break-inside: avoid;
   }
 }
-

@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  allowedDevOrigins: ["pv-916dd25ca4b7-a37l-05fb5740-d105-4e47-aabf-c4ebecebe6bd.freebuff.site"],
   // The Docker image builds a self-contained server (`next start` and this
   // option are mutually exclusive, so it stays off elsewhere).
   output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
@@ -26,4 +27,3 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
-
