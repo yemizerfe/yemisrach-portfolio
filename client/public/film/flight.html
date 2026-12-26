@@ -177,16 +177,46 @@ if(submit.disabled)return;
 submit.disabled=true;out.textContent='Sending…';
 try{
 const config=await fetch('/film-config',{cache:'no-store'});
-if(!config.ok)throw new Error('Configuration unavailable');
+if(!config.ok)throw new Error('Configuration endpoint returned HTTP '+config.status);
 const k=await config.json();
-if(!k.service_id||!k.template_id||!k.user_id)throw new Error('Email service is not configured');
-const res=await fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:k.service_id,template_id:k.template_id,user_id:k.user_id,template_params:{...v,user_name:v.name,user_email:v.email,user_message:v.message,from_name:v.name,from_email:v.email,reply_to:v.email,title:v.subject,to_email:k.to_email||R0.email,to_name:R0.name}})});
-if(!res.ok)throw new Error('Email service rejected the request ('+res.status+')');
-f.reset();out.textContent='Message sent. Thank you!';
+if(!k.service_id||!k.template_id||!k.user_id)throw new Error('EmailJS setup is incomplete: Service ID, Template ID, or Public Key is missing.');
+const res=await fetch('https://api.emailjs.com/api/v1.0/email/send',{
+method:'POST',
+headers:{'Content-Type':'application/json','Accept':'application/json, text/plain'},
+body:JSON.stringify({
+service_id:k.service_id,
+template_id:k.template_id,
+user_id:k.user_id,
+template_params:{
+...v,
+user_name:v.name,
+user_email:v.email,
+user_message:v.message,
+from_name:v.name,
+from_email:v.email,
+reply_to:v.email,
+title:v.subject,
+to_email:k.to_email||R0.email,
+to_name:R0.name
+}
+})
+});
+const emailjsReply=await res.text();
+if(!res.ok)throw new Error('EmailJS HTTP '+res.status+': '+(emailjsReply||res.statusText));
+if(emailjsReply.trim().toUpperCase()!=='OK')throw new Error('EmailJS unexpected response: '+(emailjsReply||'empty response'));
+f.reset();
+out.textContent='Message sent successfully. Thank you!';
 }catch(x){
-console.error('Contact form:',x.message);
-out.textContent='Could not send. '+(x.message==='Email service is not configured'?'Email service configuration is missing.': 'Please try again or ');
-const link=document.createElement('a');link.textContent='Send by email';link.href='mailto:'+R0.email+'?subject='+encodeURIComponent(v.subject)+'&body='+encodeURIComponent(v.message);out.append(' ',link);
+const raw=x?.message||'Unknown error';
+const detail=/failed to fetch|networkerror|load failed/i.test(raw)
+?'The browser could not reach EmailJS. Check your internet connection and the allowed website origins in your EmailJS account.'
+:raw;
+console.error('Contact form send failed:',raw);
+out.textContent='Could not send: '+detail+' ';
+const link=document.createElement('a');
+link.textContent='Send by email instead';
+link.href='mailto:'+R0.email+'?subject='+encodeURIComponent(v.subject)+'&body='+encodeURIComponent(v.message);
+out.append(link);
 }finally{submit.disabled=false;}
 }}
 return{el,spans,batch:null,n:0,u:0}});
