@@ -1,91 +1,95 @@
-# Yemisrach Zerfe - Portfolio
+# Yemisrach Zerfe | Backend Software Engineer
 
-Personal portfolio that presents my backend engineering work, selected case studies and a working contact form.
+My personal portfolio showcases backend-focused projects, engineering decisions and the systems behind the interface.
 
-**Live site:** https://yemisrach-portfolio.vercel.app
+**Live portfolio:** [yemisrach-portfolio.vercel.app](https://yemisrach-portfolio.vercel.app)
 
-## What is in the repository
+## About me
+
+I am a final-year Software Engineering student at Debre Markos University, based in Ethiopia. My primary focus is backend software engineering: APIs, databases, authentication, security, real-time communication and maintainable architecture. I also use frontend technologies to build complete applications.
+
+I am interested in how systems handle data, business logic and service communication. I am seeking opportunities to contribute to real-world backend systems and grow alongside experienced engineers.
+
+## Portfolio
+
+- Selected project case studies with engineering context
+- Engineering areas, principles and technology skills
+- About, resume and contact pages
+- Interactive visuals and motion using Three.js, React Three Fiber, GSAP and Framer Motion
+- Contact form with client and server validation and EmailJS delivery
+
+## Repository structure
 
 ```text
-client/   Next.js 16 application (App Router, React 19, TypeScript, Tailwind CSS 4)
-server/   Standalone contact API (Node.js, Express 5) - the fallback sender for the contact form
+client/   Next.js portfolio application
+server/   Express contact API
+.github/  CI workflow
 ```
 
-The site has two independent parts:
+## Technology stack
 
-- **client/**: static-first pages for home, case studies (`/projects/[slug]`, including CEOOO, EstatePlus, NexusGuard and weTalk), resume, sitemap and robots. Contact validation and a rate limit also run in the browser.
-- **server/**: `POST /api/contact` and `GET /healthz`. It repeats the same validation on the server, applies a per-client rate limit and delivers the message through EmailJS. It answers `503` when delivery credentials are missing instead of claiming success.
+| Area | Technologies |
+| --- | --- |
+| Web application | Next.js 16, React 19, TypeScript, Tailwind CSS 4 |
+| Animation and 3D | Three.js, React Three Fiber, Drei, GSAP, Framer Motion |
+| Contact API | Node.js, Express 5, CORS |
+| Email delivery | EmailJS |
+| Deployment | Vercel, Docker |
+| Quality checks | Node.js tests, TypeScript, GitHub Actions |
 
-## Tech stack
+## Contact API
 
-| Area | Tools |
-|---|---|
-| Web app | Next.js 16, React 19, TypeScript, Tailwind CSS 4, Framer Motion, GSAP, Three.js |
-| Contact API | Node.js 20+, Express 5, cors |
-| Delivery | EmailJS (browser SDK and server REST endpoint), Vercel |
+The API exposes `POST /api/contact` and `GET /healthz`. It validates submissions, limits requests, uses a honeypot and sends through EmailJS. Missing delivery credentials return HTTP 503 rather than reporting a successful send.
 
 ## Run locally
 
-Requirements: Node.js 20+.
+Requires Node.js 20 or newer.
 
 ```bash
-# Web app
 cd client
 npm ci
-# optional: create .env.local for local overrides
-npm run dev                    # http://localhost:3000
+npm run dev
 ```
 
+Open http://localhost:3000.
+
+To run the contact API separately:
+
 ```bash
-# Contact API
 cd server
-# create .env and set EMAILJS_PRIVATE_KEY to enable delivery
 npm ci
-npm start                      # http://localhost:4000
+npm start
 ```
 
-Point the form at the API with `NEXT_PUBLIC_CONTACT_API_URL` (see Environment variables below).
+The API defaults to port 4000. Configure the EmailJS credentials and recipient in `server/.env` before sending messages. Set `NEXT_PUBLIC_CONTACT_API_URL` in the client to use the API.
 
-## Environment variables
+## Configuration
 
-Server (`server/.env`):
+- Server: `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, `EMAILJS_PUBLIC_KEY`, `EMAILJS_PRIVATE_KEY`, `CONTACT_TO_EMAIL`, `ALLOWED_ORIGINS`, and optional `PORT` or `API_PORT`.
+- Client: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_CONTACT_API_URL`, and the public EmailJS identifiers used by the form.
 
-| Variable | Purpose |
-|---|---|
-| `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, `EMAILJS_PUBLIC_KEY` | EmailJS account identifiers (public values the browser already ships) |
-| `EMAILJS_PRIVATE_KEY` | Secret key that allows server-side sending; without it `POST /api/contact` answers `503` |
-| `CONTACT_TO_EMAIL` | Inbox that receives the message |
-| `ALLOWED_ORIGINS` | Comma-separated browser origins allowed to call the API |
-| `PORT` / `API_PORT` | Optional port override (default `4000`) |
+Keep private credentials out of source control.
 
-Client (`client/.env.local`): `NEXT_PUBLIC_SITE_URL` (canonical origin used by metadata, sitemap and robots), `NEXT_PUBLIC_CONTACT_API_URL`, and the EmailJS public identifiers used by the browser form.
-
-## How the contact request is handled
-
-`server/server.js` runs checks in a fixed order and each refusal carries a sentence a visitor can read:
-
-1. Reject a declared `Content-Length` above the payload ceiling, then cap the parsed JSON body again.
-2. Drop bot submissions with the honeypot field, answering normally so a script gets no signal.
-3. Apply the in-memory rate limit (5 messages per 10 minutes per client address hash).
-4. Validate with `contact.js` - the same rules as the browser form.
-5. Answer `503` if EmailJS credentials are not configured.
-6. Send through EmailJS with a 10-second timeout and report the real result.
-
-## Tests and checks
+## Checks
 
 ```bash
-cd server && npm test               # node:test: contact validation and rate limiter
-cd client && npm run typecheck      # tsc --noEmit
-cd client && npm run build          # production build
+cd server && npm test
+cd client && npm run typecheck
+cd client && npm run build
 ```
 
-CI (`.github/workflows/ci.yml`) runs the API tests, syntax checks, the client typecheck and the production build on each push and pull request.
+GitHub Actions runs API tests, syntax checks, client type checking and a production build on pushes and pull requests.
 
-## Deploy
+## Deployment
 
-- **Web app:** Vercel, with the repository root set to `client/`. Set `NEXT_PUBLIC_SITE_URL` to the final domain so sitemap, robots and canonical URLs use it.
-- **Contact API:** any Node host or Docker (`server/Dockerfile`). Set the environment variables above and `NEXT_PUBLIC_CONTACT_API_URL` on the web app.
+Deploy the client to Vercel with `client/` as the root directory. Set the canonical site URL and contact configuration in the deployment environment. The contact API can run on a Node.js host or using `server/Dockerfile`.
 
-## License
+## Connect
 
-Private portfolio - content and images belong to Yemisrach Zerfe.
+- [GitHub](https://github.com/yemizerfe)
+- [LinkedIn](https://www.linkedin.com/in/yemisrach-zerfe-14884a360)
+- [Email](mailto:yemisrachzerfe021@gmail.com)
+
+## Content
+
+Portfolio content and images belong to Yemisrach Zerfe.
