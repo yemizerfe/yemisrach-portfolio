@@ -174,11 +174,11 @@ export function GoldenJourney(){
  .cinema-light{position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:#ffe6a0;opacity:var(--seed,1);box-shadow:0 0 15px 5px #ffb52a,0 0 45px 12px #e99b2c77;transform:translate(-50%,-50%)}
  /* Warm typography stays separate from the cool city lights. */
  .cinema-copy{isolation:isolate}
- .cinema-copy::before{content:"";position:absolute;inset:-26px -32px;z-index:-1;pointer-events:none;border-radius:24px;background:linear-gradient(100deg,rgba(8,12,22,.88),rgba(8,12,22,.68) 75%,rgba(8,12,22,.35));box-shadow:0 8px 40px rgba(0,0,0,.2)}
- .cinema-copy h1,.cinema-copy h2{color:#FFF4DC;text-shadow:0 2px 12px #000,0 0 24px #d9973b55}
- .cinema-ink p{color:#E5E7EB;text-shadow:0 2px 8px #000}
- .cinema-kicker,.cinema-hint{color:#FFC857;text-shadow:0 2px 6px #000}
- .cinema-actions button,.cinema-actions a{color:#FFD580;border-color:#FFC857}
+ .cinema-copy::before{content:"";position:absolute;inset:-26px -32px;z-index:-1;pointer-events:none;border-radius:24px;background:linear-gradient(100deg,rgba(8,12,22,.94),rgba(8,12,22,.82) 75%,rgba(8,12,22,.60));box-shadow:0 8px 40px rgba(0,0,0,.2)}
+ .cinema-copy h1,.cinema-copy h2{color:#FFE09A;text-shadow:0 2px 12px #000,0 0 24px #d9973b55}
+ .cinema-ink p{color:#F1F5F9;text-shadow:0 2px 8px #000}
+ .cinema-kicker,.cinema-hint{color:#FFD166;text-shadow:0 2px 6px #000}
+ .cinema-actions button,.cinema-actions a{color:#FFD166;border-color:#FFC857}
  .cinema-actions button:hover,.cinema-actions a:hover{color:#FFF4DC;border-color:#FFF4DC}
  .cinema-actions button:focus-visible,.cinema-actions a:focus-visible{outline:2px solid #FFC857;outline-offset:4px}
  .cinema-hint{position:absolute;z-index:5;bottom:24px;left:7%;font:11px monospace;letter-spacing:.2em;color:#e8bb78;text-transform:uppercase}
