@@ -1,93 +1,48 @@
-# Yemisrach Zerfe - Portfolio
+# Yemisrach Portfolio
 
-<p align="center"><img src="docs/screenshot.jpg" alt="Portfolio home page" /></p>
+A cinematic, scroll-driven portfolio for Yemisrach Zerfe, a backend software engineer. A golden butterfly travels through a night-time New York-inspired city, revealing the portfolio's sections as visitors scroll.
 
-Personal portfolio that presents my backend engineering work, selected case studies and a working contact form.
+**Live site:** https://yemisrach-portfolio.vercel.app/
 
-**Live site:** https://yemisrach-portfolio.vercel.app
+## Portfolio
 
-## What is in the repository
+- About: backend engineering, APIs, databases and secure systems.
+- Skills: backend technologies, data modeling, security and infrastructure.
+- Projects: EstatePlus, CEOOO, weCare and weTalk.
+- Experience: freelance and internship work.
+- Contact: EmailJS-powered message form and CV download.
 
-```text
-client/   Next.js 16 application (App Router, React 19, TypeScript, Tailwind CSS 4)
-server/   Standalone contact API (Node.js, Express 5) - the fallback sender for the contact form
-```
+## Architecture
 
-The site has two independent parts:
-
-- **client/**: static-first pages for home, case studies (`/projects/[slug]`, including CEOOO, EstatePlus, NexusGuard and weTalk), resume, sitemap and robots. Contact validation and a rate limit also run in the browser.
-- **server/**: `POST /api/contact` and `GET /healthz`. It repeats the same validation on the server, applies a per-client rate limit and delivers the message through EmailJS. It answers `503` when delivery credentials are missing instead of claiming success.
-
-## Tech stack
-
-| Area | Tools |
-|---|---|
-| Web app | Next.js 16, React 19, TypeScript, Tailwind CSS 4, Framer Motion, GSAP, Three.js |
-| Contact API | Node.js 20+, Express 5, cors |
-| Delivery | EmailJS (browser SDK and server REST endpoint), Vercel |
+- `client/public/film/flight.html` — cinematic experience, portfolio content, embedded CV and contact form.
+- `client/src/app/film-config/route.ts` — supplies public EmailJS configuration to the form.
+- `client/next.config.ts` — serves the cinematic experience at the root URL.
+- `client/` — Next.js and TypeScript application, deployed on Vercel.
 
 ## Run locally
 
-Requirements: Node.js 20+.
+From the repository root:
 
 ```bash
-# Web app
 cd client
 npm ci
-# optional: create .env.local for local overrides
-npm run dev                    # http://localhost:3000
+npm run dev
 ```
 
-```bash
-# Contact API
-cd server
-# create .env and set EMAILJS_PRIVATE_KEY to enable delivery
-npm ci
-npm start                      # http://localhost:4000
-```
+Open http://localhost:3000.
 
-Point the form at the API with `NEXT_PUBLIC_CONTACT_API_URL` (see Environment variables below).
+## EmailJS configuration
 
-## Environment variables
+Set the following environment variables in the Vercel project (and in `client/.env.local` for local development). Check the exact variable names in `client/src/app/film-config/route.ts`.
 
-Server (`server/.env`):
+Configure the EmailJS service and template in your EmailJS dashboard, and allow the production domain and any preview origins used for testing. The template should use the form's parameters, including `user_name`, `user_email`, `user_message`, `reply_to`, `title` and `to_email`. Keep the recipient fixed in the EmailJS template or configured as appropriate. Do not commit private credentials.
 
-| Variable | Purpose |
-|---|---|
-| `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, `EMAILJS_PUBLIC_KEY` | EmailJS account identifiers (public values the browser already ships) |
-| `EMAILJS_PRIVATE_KEY` | Secret key that allows server-side sending; without it `POST /api/contact` answers `503` |
-| `CONTACT_TO_EMAIL` | Inbox that receives the message |
-| `ALLOWED_ORIGINS` | Comma-separated browser origins allowed to call the API |
-| `PORT` / `API_PORT` | Optional port override (default `4000`) |
+The form reports EmailJS errors when sending fails and offers a mailto fallback. Test actual delivery after configuring the service and template; a successful HTTP response alone does not guarantee inbox delivery.
 
-Client (`client/.env.local`): `NEXT_PUBLIC_SITE_URL` (canonical origin used by metadata, sitemap and robots), `NEXT_PUBLIC_CONTACT_API_URL`, and the EmailJS public identifiers used by the browser form.
+## Deployment
 
-## How the contact request is handled
-
-`server/server.js` runs checks in a fixed order and each refusal carries a sentence a visitor can read:
-
-1. Reject a declared `Content-Length` above the payload ceiling, then cap the parsed JSON body again.
-2. Drop bot submissions with the honeypot field, answering normally so a script gets no signal.
-3. Apply the in-memory rate limit (5 messages per 10 minutes per client address hash).
-4. Validate with `contact.js` - the same rules as the browser form.
-5. Answer `503` if EmailJS credentials are not configured.
-6. Send through EmailJS with a 10-second timeout and report the real result.
-
-## Tests and checks
-
-```bash
-cd server && npm test               # node:test: contact validation and rate limiter
-cd client && npm run typecheck      # tsc --noEmit
-cd client && npm run build          # production build
-```
-
-CI (`.github/workflows/ci.yml`) runs the API tests, syntax checks, the client typecheck and the production build on each push and pull request.
-
-## Deploy
-
-- **Web app:** Vercel, with the repository root set to `client/`. Set `NEXT_PUBLIC_SITE_URL` to the final domain so sitemap, robots and canonical URLs use it.
-- **Contact API:** any Node host or Docker (`server/Dockerfile`). Set the environment variables above and `NEXT_PUBLIC_CONTACT_API_URL` on the web app.
+Deploy the `client` directory on Vercel. The root URL serves the cinematic portfolio without a `/film` path. Set environment variables for the appropriate deployment environment and redeploy after changes.
 
 ## License
 
-Private portfolio - content and images belong to Yemisrach Zerfe.
+Private portfolio. Content and images belong to Yemisrach Zerfe.
