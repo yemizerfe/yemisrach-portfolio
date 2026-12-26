@@ -6,6 +6,14 @@ const nextConfig: NextConfig = {
   // option are mutually exclusive, so it stays off elsewhere).
   output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   poweredByHeader: false,
+  // Serve the cinematic portfolio at the domain root without changing the URL.
+  async rewrites() {
+    return {
+      beforeFiles: [{ source: "/", destination: "/film/flight.html" }],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async redirects() {
     return [
       // SEO-safe redirects for the CEOOO case study under its earlier
