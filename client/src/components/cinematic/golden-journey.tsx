@@ -161,7 +161,7 @@ export function GoldenJourney(){
  .cinema-copy p{font-size:clamp(1rem,1.5vw,1.25rem);line-height:1.6;max-height:35vh;overflow:auto}
  .cinema-ink p{color:#f5e4ca;text-shadow:0 2px 12px #000}
  .cinema-copy{transition:opacity .5s;filter:drop-shadow(0 3px 18px #0009)}
- .cinema-ink{mask-image:linear-gradient(90deg,#000 0%,#000 calc(var(--ink,1)*100%),transparent calc(var(--ink,1)*100% + 2%));
+ .cinema-ink{mask-image:linear-gradient(90deg,#000 0%,#000 calc(var(--ink,1)*100%),transparent calc(var(--ink,1)*100% + 2%));}
  .cinema-kicker{font:12px monospace;letter-spacing:.25em;text-transform:uppercase;color:#e7b968}
  .cinema-actions{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px}
  .cinema-actions button,.cinema-actions a{background:none;border:0;border-bottom:1px solid #b98643;color:#ffdc98;padding:8px 0;cursor:pointer;text-decoration:none;font:inherit}
@@ -172,6 +172,15 @@ export function GoldenJourney(){
  .cinema-dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
  .cinema-stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.13;background:repeating-linear-gradient(0deg,transparent 0px,transparent 3px,#000 4px)}
  .cinema-light{position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:#ffe6a0;opacity:var(--seed,1);box-shadow:0 0 15px 5px #ffb52a,0 0 45px 12px #e99b2c77;transform:translate(-50%,-50%)}
+ /* Warm typography stays separate from the cool city lights. */
+ .cinema-copy{isolation:isolate}
+ .cinema-copy::before{content:"";position:absolute;inset:-26px -32px;z-index:-1;pointer-events:none;border-radius:24px;background:linear-gradient(100deg,rgba(8,12,22,.88),rgba(8,12,22,.68) 75%,rgba(8,12,22,.35));box-shadow:0 8px 40px rgba(0,0,0,.2)}
+ .cinema-copy h1,.cinema-copy h2{color:#FFF4DC;text-shadow:0 2px 12px #000,0 0 24px #d9973b55}
+ .cinema-ink p{color:#E5E7EB;text-shadow:0 2px 8px #000}
+ .cinema-kicker,.cinema-hint{color:#FFC857;text-shadow:0 2px 6px #000}
+ .cinema-actions button,.cinema-actions a{color:#FFD580;border-color:#FFC857}
+ .cinema-actions button:hover,.cinema-actions a:hover{color:#FFF4DC;border-color:#FFF4DC}
+ .cinema-actions button:focus-visible,.cinema-actions a:focus-visible{outline:2px solid #FFC857;outline-offset:4px}
  .cinema-hint{position:absolute;z-index:5;bottom:24px;left:7%;font:11px monospace;letter-spacing:.2em;color:#e8bb78;text-transform:uppercase}
  @media(max-width:700px){.cinema-copy{width:86%;top:60%}.cinema-copy h1,.cinema-copy h2{font-size:2.7rem}.cinema-shade{background:#03040b99}}
  @media(prefers-reduced-motion:reduce){.gold-wing,.virtual-city{animation:none}.cinema-ink{clip-path:none}}
