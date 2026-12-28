@@ -54,6 +54,7 @@ canvas{filter:brightness(.66) saturate(.72)!important}
 .card a.cv,.card input[type=submit]{background:linear-gradient(100deg,#14244e,#263d80,#415b94,#14244e)!important;box-shadow:0 0 10px #263d80!important}
 .card form{border-color:#344b82!important}
 #snd{background:#080f25;color:#b5c5e6;border-color:#344b82}
+@media(max-width:767px),(pointer:coarse){canvas{filter:brightness(.66) saturate(.72)!important}#snd{touch-action:manipulation;min-height:44px;min-width:100px}}
 </style></head><body><section id="mobile-fallback" aria-label="Portfolio" hidden><h1>Yemisrach Zerfe</h1><strong>Backend Software Engineer</strong><p>I build secure, maintainable backend systems, REST APIs and database-driven applications.</p><p>Node.js · TypeScript · Python · PostgreSQL</p><nav aria-label="Portfolio links"><a href="#mobile-projects">Projects</a> · <a href="/resume">Résumé</a> · <a href="https://github.com/yemizerfe">GitHub</a></nav><h2 id="mobile-projects">Selected projects</h2><p><a href="/projects/estateplus">EstatePlus — Real-estate intelligence</a></p><p><a href="/projects/ceooo">CEOOO — Business integrations</a></p><p><a href="/projects/wecare">weCare — Care management</a></p><p><a href="/projects/wetalk">weTalk — Real-time communication</a></p><h2>Experience</h2><p>Backend development at ERP Solutions PLC; freelance work for Fine Furniture.</p><p><a href="mailto:yemisrachzerfe021@gmail.com">Contact me</a></p><p><button id="retry-film" type="button">Try cinematic experience</button></p></section><script>document.getElementById("retry-film").onclick=()=>{const u=new URL(location.href);u.searchParams.set("cinematic","1");location.href=u.href;};</script>
 <script>window.addEventListener("error",function(e){if(e.target&&e.target.tagName==="SCRIPT"&&!document.body.classList.contains("film-ready"))document.getElementById("mobile-fallback").hidden=false;},true);</script>
 <script type="module">
@@ -165,8 +166,9 @@ echo=au.createDelay();echo.delayTime.value=.38;const fb=au.createGain();fb.gain.
 const soft=au.createBiquadFilter();soft.type='lowpass';soft.frequency.value=600;soft.connect(master);
 [130.81,196,246.94,329.63].forEach((f,i)=>{const o1=au.createOscillator(),g=au.createGain(),l=au.createOscillator(),lg=au.createGain();o1.type='triangle';o1.frequency.value=f;g.gain.value=.022;l.frequency.value=.05+i*.03;lg.gain.value=.012;l.connect(lg).connect(g.gain);o1.connect(g).connect(soft);o1.start();l.start()});
 wingGain=au.createGain();let n0=0;const tune=[523.25,659.25,783.99,659.25,880,783.99,587.33,659.25];setInterval(()=>{if(on&&au.state==='running')note(tune[n0++%8],2.4,.04)},900)};
-const start=()=>{if(!au)audio();au.resume();on=true;master.gain.value=1;snd.textContent='🔊 Sound on'};
-const first=e=>{if(e.target===snd)return;start();for(const n of['pointerdown','keydown','touchend'])removeEventListener(n,first)};for(const n of['pointerdown','keydown','touchend'])addEventListener(n,first);
+const start=()=>{try{if(!au)audio();on=true;master.gain.value=1;snd.textContent='🔊 Sound on';if(au.state!=='running')au.resume().then(()=>{if(au.state==='running')note(523.25,1.4,.07)}).catch(()=>{on=false;snd.textContent='🔈 Tap for sound'});}catch(e){on=false;snd.textContent='🔈 Tap for sound'}};
+const first=e=>{if(e.target===snd||on)return;start()};
+for(const n of['touchend','pointerup','click','keydown'])addEventListener(n,first,{passive:true});
 snd.onclick=()=>{if(on){on=false;master.gain.value=0;snd.textContent='🔈 Sound off'}else start()};
 const veil=document.createElement('div');veil.style.cssText='position:fixed;inset:0;pointer-events:none';document.body.append(veil);
 // golden dust trail
