@@ -39,10 +39,14 @@
 .card a.cv{text-shadow:0 1px 3px #000}
 .card a:not(.cv){color:#4d7dff;border-color:#4d7dff;text-shadow:0 0 2px #000,0 0 4px #000,0 0 12px #2f62ff}
 .card a:not(.cv):hover,.card a:not(.cv):focus-visible{color:#fff;border-color:#fff;text-shadow:0 0 2px #000,0 0 8px #4d7dff,0 0 18px #4d7dff,0 0 34px #2f62ff}
-</style></head><body>
+@media(max-width:767px){.card{left:4vw;width:92vw;top:32vh;max-height:60vh;font-size:16px;line-height:1.45;box-sizing:border-box;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.card h1{font-size:1.8em}.card h2{font-size:1.4em}.card .ph{width:88px;height:88px}.card input,.card textarea{font-size:16px}#guide{font-size:11px;letter-spacing:.12em}#snd{font-size:12px;padding:8px 12px}}
+#mobile-fallback{position:fixed;inset:0;z-index:100;background:#050a24;color:#eef2ff;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:24px;box-sizing:border-box;overflow:auto;font:16px/1.5 system-ui,sans-serif}#mobile-fallback a{color:#a9c4ff;display:inline-block;padding:8px 0}#mobile-fallback h1{margin:0;font-size:2rem}#mobile-fallback[hidden]{display:none!important}body:not(.film-ready){height:auto;min-height:100vh;overflow:hidden}
+</style></head><body><section id="mobile-fallback" aria-label="Portfolio"><h1>Yemisrach Zerfe</h1><strong>Backend Software Engineer</strong><p>I build secure, maintainable backend systems, REST APIs and database-driven applications.</p><p>Node.js · TypeScript · Python · PostgreSQL</p><p><a href="/resume">View résumé</a> · <a href="/projects/estateplus">Explore projects</a></p><p><a href="mailto:yemisrachzerfe021@gmail.com">Contact me</a></p><p><button id="retry-film" type="button">Try cinematic experience</button></p></section><script>document.getElementById("retry-film").onclick=()=>location.reload();</script>
 <script type="module">
-import * as T from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
-const r=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});let pr=Math.min(devicePixelRatio,1.5);r.setPixelRatio(pr);document.body.append(r.domElement);
+try {
+const T=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+const mobile=matchMedia('(max-width: 767px), (pointer: coarse)').matches;
+const r=new T.WebGLRenderer({antialias:!mobile,powerPreference:mobile?'low-power':'high-performance',alpha:false});let pr=Math.min(devicePixelRatio||1,mobile?1:1.5);r.setPixelRatio(pr);document.body.append(r.domElement);
 const S=new T.Scene();S.background=new T.Color(0x050a24);S.fog=new T.Fog(0x0d1b55,40,260);
 const C=new T.PerspectiveCamera(55,1,.1,320),R=Math.random,V=(x,y,z)=>new T.Vector3(x,y,z),LEN=240;
 const tex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t};
@@ -240,6 +244,7 @@ const cvLink=document.querySelector('a.cv');cvLink.addEventListener('click',ev=>
 let penW=0,shownIdx=-2;const penAt=V(0,0,0);
 let last,t=0,phase=0,travel=0,land=0,sat=0,alt=1,ti=0,slow=0;const goal=V(),vel=V(),prev=V(0,0,-9);B.position.copy(prev);
 const wave=(a,b,c)=>Math.sin(travel*.11*a)*.6+Math.sin(travel*.11*b+2)*.3+Math.sin(travel*.11*c+5)*.1;
+let firstFrame=true;
 r.setAnimationLoop(now=>{const dt=Math.min(.05,(now-(last??now))/1000);last=now;t+=dt;
 // lower the resolution on slow devices
 slow=dt>.028?slow+1:Math.max(0,slow-1);if(slow>90&&pr>.75){pr-=.25;r.setPixelRatio(pr);size();slow=0}
@@ -298,5 +303,7 @@ if(cd.u>=1){cd.batch=null;cd.n++;note([523,587,659,784][cd.n%4],1.6,.03)}}
 penW+=((writing?1:0)-penW)*Math.min(1,dt*5);if(penW>.01)B.position.lerp(penAt,penW);
 const secU=idx<0?0:((travel-45)/((END-90)/last1))%1;
 if(cd&&idx>=PI0&&idx<PI0+NP&&secU>.3&&inW===0){cd.spans.forEach(x=>x.className='');cd.batch=null}
-enter(idx,dt,t,!!cd&&!cd.spans.some(x=>x.className),secU);r.render(S,C)});
+enter(idx,dt,t,!!cd&&!cd.spans.some(x=>x.className),secU);r.render(S,C);if(firstFrame){firstFrame=false;document.body.classList.add('film-ready');document.getElementById('mobile-fallback').hidden=true;}});
+addEventListener('webglcontextlost',()=>{document.getElementById('mobile-fallback').hidden=false;document.body.classList.remove('film-ready');});
+} catch(error){console.warn('Cinematic experience unavailable',error);document.getElementById('mobile-fallback').hidden=false;}
 </script></body></html>
