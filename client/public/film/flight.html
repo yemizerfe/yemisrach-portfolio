@@ -310,7 +310,7 @@ if(cd.u>=1){cd.batch=null;cd.n++;note([523,587,659,784][cd.n%4],1.6,.03)}}
 penW+=((writing?1:0)-penW)*Math.min(1,dt*5);if(penW>.01)B.position.lerp(penAt,penW);
 const secU=idx<0?0:((travel-45)/((END-90)/last1))%1;
 if(cd&&idx>=PI0&&idx<PI0+NP&&secU>.3&&inW===0){cd.spans.forEach(x=>x.className='');cd.batch=null}
-enter(idx,dt,t,!!cd&&!cd.spans.some(x=>x.className),secU);r.render(S,C);if(firstFrame){firstFrame=false;document.body.classList.add('film-ready');document.getElementById('mobile-fallback').hidden=true;}});
-addEventListener('webglcontextlost',()=>{document.getElementById('mobile-fallback').hidden=false;document.body.classList.remove('film-ready');});
-} catch(error){console.warn('Cinematic experience unavailable',error);document.getElementById('mobile-fallback').hidden=false;}
+enter(idx,dt,t,!!cd&&!cd.spans.some(x=>x.className),secU);r.render(S,C);if(firstFrame){firstFrame=false;document.body.classList.remove('film-unavailable');document.body.classList.add('film-ready');document.getElementById('mobile-fallback').hidden=true;}});
+addEventListener('webglcontextlost',()=>{document.body.classList.add('film-unavailable');document.getElementById('mobile-fallback').hidden=false;document.body.classList.remove('film-ready');});
+} catch(error){console.warn('Cinematic experience unavailable',error);document.body.classList.add('film-unavailable');document.getElementById('mobile-fallback').hidden=false;}
 </script></body></html>
