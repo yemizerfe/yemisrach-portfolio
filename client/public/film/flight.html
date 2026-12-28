@@ -48,13 +48,20 @@
 @media(max-width:767px){.card{left:5vw;top:38vh;width:76vw;max-height:43vh;font-size:13px;line-height:1.35;padding:4px 6px;box-sizing:border-box;text-size-adjust:none;-webkit-text-size-adjust:none}.card h1{font-size:1.65em}.card h2{font-size:1.3em}.card .ph{width:64px;height:64px}.card p{margin:.3em 0}.card form{padding:10px}.card a.cv,.card input[type=submit]{padding:8px 14px}.card input,.card textarea{padding:7px 9px}}
 
 /* Muted midnight-blue palette: preserve gold butterfly and readable text. */
-canvas{filter:brightness(.66) saturate(.72)!important}
+canvas{filter:brightness(.82) saturate(.85)!important}
 .card h1,.card h2,.card h3,.card p b,.card a:not(.cv){text-shadow:0 1px 4px #020516,0 0 9px #263d80!important;color:#a8bce4}
 .card .ph{box-shadow:0 0 10px #263d80,0 0 22px #1b2b60!important}
 .card a.cv,.card input[type=submit]{background:linear-gradient(100deg,#14244e,#263d80,#415b94,#14244e)!important;box-shadow:0 0 10px #263d80!important}
 .card form{border-color:#344b82!important}
 #snd{background:#080f25;color:#b5c5e6;border-color:#344b82}
-@media(max-width:767px),(pointer:coarse){canvas{filter:brightness(.66) saturate(.72)!important}#snd{touch-action:manipulation;min-height:44px;min-width:100px}}
+@media(max-width:767px),(pointer:coarse){canvas{filter:brightness(.82) saturate(.85)!important}#snd{touch-action:manipulation;min-height:44px;min-width:100px}}
+/* Warm gold lighting across the cinematic scene and captions. */
+canvas{filter:brightness(.82) saturate(.85) sepia(.12)!important}
+.card h1,.card h2,.card h3,.card p b,.card a:not(.cv){color:#f4d48a!important;text-shadow:0 1px 4px #090b16,0 0 10px #70521f!important}
+.card .ph{box-shadow:0 0 12px #b68a39,0 0 24px #77551f!important}
+.card a.cv,.card input[type=submit]{background:linear-gradient(100deg,#684616,#a97825,#d6a849,#684616)!important;box-shadow:0 0 12px #98732e!important;color:#fff4d5}
+.card form{border-color:#b58a42!important}
+#snd{color:#f4d48a;border-color:#a17c3d;background:#21190e}
 </style></head><body><section id="mobile-fallback" aria-label="Portfolio" hidden><h1>Yemisrach Zerfe</h1><strong>Backend Software Engineer</strong><p>I build secure, maintainable backend systems, REST APIs and database-driven applications.</p><p>Node.js · TypeScript · Python · PostgreSQL</p><nav aria-label="Portfolio links"><a href="#mobile-projects">Projects</a> · <a href="/resume">Résumé</a> · <a href="https://github.com/yemizerfe">GitHub</a></nav><h2 id="mobile-projects">Selected projects</h2><p><a href="/projects/estateplus">EstatePlus — Real-estate intelligence</a></p><p><a href="/projects/ceooo">CEOOO — Business integrations</a></p><p><a href="/projects/wecare">weCare — Care management</a></p><p><a href="/projects/wetalk">weTalk — Real-time communication</a></p><h2>Experience</h2><p>Backend development at ERP Solutions PLC; freelance work for Fine Furniture.</p><p><a href="mailto:yemisrachzerfe021@gmail.com">Contact me</a></p><p><button id="retry-film" type="button">Try cinematic experience</button></p></section><script>document.getElementById("retry-film").onclick=()=>{const u=new URL(location.href);u.searchParams.set("cinematic","1");location.href=u.href;};</script>
 <script>window.addEventListener("error",function(e){if(e.target&&e.target.tagName==="SCRIPT"&&!document.body.classList.contains("film-ready"))document.getElementById("mobile-fallback").hidden=false;},true);</script>
 <script type="module">
